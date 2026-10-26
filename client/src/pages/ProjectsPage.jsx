@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, SlidersHorizontal, RefreshCw, AlertCircle, Layers } from 'lucide-react';
+import { Search, RefreshCw, AlertCircle, Layers } from 'lucide-react';
 import PageHeader from '../components/common/PageHeader';
 import ProjectCard from '../components/projects/ProjectCard';
 import Button from '../components/common/Button';
@@ -32,11 +32,11 @@ export const ProjectsPage = () => {
   };
 
   useEffect(() => {
-    const debounceTimer = setTimeout(() => {
+    const timer = setTimeout(() => {
       fetchProjects();
-    }, 250);
+    }, 200);
 
-    return () => clearTimeout(debounceTimer);
+    return () => clearTimeout(timer);
   }, [selectedCategory, searchQuery]);
 
   return (
@@ -44,13 +44,13 @@ export const ProjectsPage = () => {
       
       {/* Header */}
       <PageHeader
-        tag="PORTFOLIO WORK"
-        title="Engineering Projects & Codebases"
-        subtitle="A collection of full-stack platforms, machine learning experiments, and systems implementations with verified source code."
+        tag="PORTFOLIO"
+        title="Projects & Case Studies"
+        subtitle="Full-stack web applications, machine learning experiments, and systems codebases with verified implementations."
       />
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-6 border-b border-[#252C26]">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-4 border-b border-[#252C26]">
         
         {/* Category Pills */}
         <div className="flex flex-wrap items-center gap-2">
@@ -59,10 +59,10 @@ export const ProjectsPage = () => {
               key={cat}
               onClick={() => setSelectedCategory(cat)}
               type="button"
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-200 ${
+              className={`px-3 py-1 rounded text-xs font-mono transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-[#B7F36B] text-[#0B0D0C] font-semibold shadow-[0_0_12px_rgba(183,243,107,0.2)]'
-                  : 'bg-[#111512] text-[#9BA49B] hover:text-[#F1F4EE] border border-[#252C26] hover:border-[#39443A]'
+                  ? 'bg-[#161B18] text-[#B7F36B] border border-[#B7F36B]/40 font-medium'
+                  : 'text-[#9BA49B] hover:text-[#F1F4EE] hover:bg-[#111512] border border-transparent'
               }`}
             >
               {cat}
@@ -70,35 +70,32 @@ export const ProjectsPage = () => {
           ))}
         </div>
 
-        {/* Search Input Box */}
-        <div className="relative min-w-[240px] max-w-sm">
-          <Search className="w-4 h-4 text-[#616D62] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        {/* Minimal Search Input */}
+        <div className="relative min-w-[220px] max-w-xs">
+          <Search className="w-3.5 h-3.5 text-[#616D62] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
-            placeholder="Search by title, tag, or stack..."
+            placeholder="Search projects or stack..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3.5 py-2 rounded-lg bg-[#111512] border border-[#252C26] text-xs font-mono text-[#F1F4EE] placeholder-[#616D62] focus:outline-none focus:border-[#B7F36B] transition-colors"
+            className="w-full pl-8 pr-3 py-1.5 rounded bg-[#111512] border border-[#252C26] text-xs font-mono text-[#F1F4EE] placeholder-[#616D62] focus:outline-none focus:border-[#B7F36B] transition-colors"
           />
         </div>
 
       </div>
 
-      {/* Main Content States */}
+      {/* Content */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="bg-[#111512] border border-[#252C26] rounded-xl p-5 h-88 animate-pulse space-y-4">
-              <div className="w-full h-44 bg-[#161B18] rounded-lg" />
-              <div className="h-5 bg-[#161B18] rounded w-3/4" />
-              <div className="h-3 bg-[#161B18] rounded w-full" />
-              <div className="h-3 bg-[#161B18] rounded w-2/3" />
-            </div>
-          ))}
+        <div className="space-y-6 animate-pulse">
+          <div className="h-96 bg-[#111512] rounded-xl border border-[#252C26]" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="h-64 bg-[#111512] rounded-xl border border-[#252C26]" />
+            <div className="h-64 bg-[#111512] rounded-xl border border-[#252C26]" />
+          </div>
         </div>
       ) : error ? (
         <div className="bg-[#111512] border border-red-500/30 rounded-xl p-8 text-center max-w-md mx-auto space-y-4">
-          <AlertCircle className="w-8 h-8 text-red-400 mx-auto" />
+          <AlertCircle className="w-7 h-7 text-red-400 mx-auto" />
           <div className="space-y-1">
             <h3 className="text-base font-bold text-[#F1F4EE]">Failed to Load Projects</h3>
             <p className="text-xs text-[#9BA49B]">{error}</p>
@@ -109,8 +106,8 @@ export const ProjectsPage = () => {
         </div>
       ) : projects.length === 0 ? (
         <div className="bg-[#111512] border border-[#252C26] rounded-xl p-12 text-center max-w-md mx-auto space-y-3">
-          <Layers className="w-8 h-8 text-[#616D62] mx-auto opacity-60" />
-          <h3 className="text-base font-bold text-[#F1F4EE]">No Projects Found</h3>
+          <Layers className="w-8 h-8 text-[#616D62] mx-auto opacity-50" />
+          <h3 className="text-sm font-bold text-[#F1F4EE]">No Projects Found</h3>
           <p className="text-xs text-[#9BA49B]">
             No matching projects found for category "{selectedCategory}" {searchQuery && `and query "${searchQuery}"`}.
           </p>
@@ -122,15 +119,31 @@ export const ProjectsPage = () => {
               }}
               className="text-xs font-mono text-[#B7F36B] hover:underline"
             >
-              Reset all filters
+              Reset filters
             </button>
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <ProjectCard key={project._id || project.slug} project={project} />
-          ))}
+        <div className="space-y-8">
+          {/* If the first project is featured or lead and no search active, render lead card */}
+          {!searchQuery && selectedCategory === 'All' && projects.length > 0 ? (
+            <>
+              <ProjectCard project={projects[0]} isLead={true} />
+              {projects.length > 1 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+                  {projects.slice(1).map((project) => (
+                    <ProjectCard key={project._id || project.slug} project={project} />
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+              {projects.map((project) => (
+                <ProjectCard key={project._id || project.slug} project={project} />
+              ))}
+            </div>
+          )}
         </div>
       )}
 

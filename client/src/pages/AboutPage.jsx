@@ -1,144 +1,90 @@
 import React from 'react';
-import { 
-  GraduationCap, 
-  Briefcase, 
-  FolderGit2, 
-  Target, 
-  Sparkles, 
-  Github, 
-  Linkedin, 
-  Mail, 
-  ArrowUpRight,
-  Terminal,
-  Cpu
-} from 'lucide-react';
+import { Github, Linkedin, ArrowRight, ArrowUpRight } from 'lucide-react';
 import PageHeader from '../components/common/PageHeader';
-import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import { profileConfig } from '../data/profileConfig';
 
 export const AboutPage = () => {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
       
-      {/* Page Header */}
+      {/* Header */}
       <PageHeader
-        tag="ABOUT ME"
-        title="Background, Studies & Architecture Philosophy"
-        subtitle="Bridging solid software engineering principles with modern full-stack workflows and machine learning pipelines."
+        tag="ABOUT"
+        title="Background & Engineering Focus"
+        subtitle="Bridging software architecture, full-stack systems engineering, and machine learning."
       />
 
-      {/* Profile Bio & Quick Specs */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <div className="lg:col-span-8 bg-[#111512] border border-[#252C26] rounded-xl p-6 sm:p-8 space-y-5">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider">
-              // PROFILE ESSENCE
-            </span>
-          </div>
+      {/* Biography & Editorial Narrative */}
+      <section className="space-y-6 text-sm sm:text-base text-[#9BA49B] leading-relaxed">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#F1F4EE] leading-snug">
+          I'm {profileConfig.name}, an intermediate software developer passionate about building reliable software from first principles.
+        </h2>
 
-          <h2 className="text-2xl font-bold text-[#F1F4EE]">
-            Hi, I’m {profileConfig.name} — a developer dedicated to clean abstractions and reliable systems.
-          </h2>
+        <p>
+          My foundation spans full-stack JavaScript (React, Node.js, Express, MongoDB), systems programming in C/C++, and machine learning in Python and PyTorch. I focus on modular design, clean abstractions, and writing code that is easy for teams to reason about.
+        </p>
 
-          <div className="space-y-4 text-sm text-[#9BA49B] leading-relaxed">
-            <p>
-              I am an intermediate developer with hands-on experience in full-stack JavaScript (React, Node.js, Express, MongoDB), systems programming in C/C++, and machine learning workflows in Python and PyTorch.
-            </p>
-            <p>
-              My journey centers on understanding how systems work under the hood — from how consensus protocols maintain replication safety during node crashes, to how modern browser runtimes schedule tasks, render DOM mutations, and optimize bundle sizes.
-            </p>
-            <p>
-              I strive for clean code, documented architectures, and cyber-minimalist design that places readability and performance above trendiness.
-            </p>
-          </div>
+        <p>
+          Outside of day-to-day coding, I study distributed consensus protocols, API performance optimization, and deep learning model inference architectures. I value simplicity, explicit design decisions, and interfaces that respect the user's attention.
+        </p>
 
-          {/* Social Links Bar */}
-          <div className="pt-4 border-t border-[#252C26] flex flex-wrap gap-4">
-            <Button href={profileConfig.socialLinks.github} variant="outline" size="sm" icon={Github}>
-              GitHub Profile
-            </Button>
-            <Button href={profileConfig.socialLinks.linkedin} variant="outline" size="sm" icon={Linkedin}>
-              LinkedIn Profile
-            </Button>
-            <Button to="/contact" variant="primary" size="sm" icon={Mail}>
-              Contact Directly
-            </Button>
-          </div>
+        <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono">
+          <a
+            href={profileConfig.socialLinks.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#F1F4EE] hover:text-[#B7F36B] transition-colors inline-flex items-center gap-1.5"
+          >
+            <Github className="w-4 h-4" />
+            <span>GitHub Profile</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+
+          <a
+            href={profileConfig.socialLinks.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#F1F4EE] hover:text-[#B7F36B] transition-colors inline-flex items-center gap-1.5"
+          >
+            <Linkedin className="w-4 h-4" />
+            <span>LinkedIn Profile</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
         </div>
-
-        {/* Quick Specs Sidebar */}
-        <div className="lg:col-span-4 bg-[#111512] border border-[#252C26] rounded-xl p-6 font-mono text-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#252C26] text-[#616D62]">
-            <span className="uppercase tracking-wider text-[10px]">DEVELOPER CARD</span>
-            <Terminal className="w-3.5 h-3.5 text-[#B7F36B]" />
-          </div>
-
-          <div className="space-y-3">
-            <div>
-              <span className="text-[#616D62] block text-[10px]">NAME</span>
-              <span className="text-[#F1F4EE] font-medium">{profileConfig.name}</span>
-            </div>
-            <div>
-              <span className="text-[#616D62] block text-[10px]">SPECIALIZATION</span>
-              <span className="text-[#F1F4EE]">{profileConfig.roleTitle}</span>
-            </div>
-            <div>
-              <span className="text-[#616D62] block text-[10px]">CURRENT AVAILABILITY</span>
-              <span className="text-[#B7F36B] font-semibold">{profileConfig.availability.statusText}</span>
-            </div>
-            <div>
-              <span className="text-[#616D62] block text-[10px]">BASE LOCATION</span>
-              <span className="text-[#F1F4EE]">{profileConfig.availability.location}</span>
-            </div>
-          </div>
-        </div>
-
       </section>
 
-      {/* Education Timeline */}
-      <section className="space-y-6">
-        <div>
-          <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block mb-1">
-            // ACADEMIC FOUNDATION
-          </span>
-          <h2 className="text-2xl font-bold text-[#F1F4EE]">
-            Education Timeline
-          </h2>
-        </div>
+      {/* Education Timeline (Simple & Editorial, No Giant Nested Cards) */}
+      <section className="space-y-6 border-t border-[#252C26] pt-12">
+        <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block">
+          // EDUCATION
+        </span>
 
-        <div className="space-y-4">
+        <div className="space-y-8">
           {profileConfig.education.map((edu, idx) => (
-            <div 
-              key={idx} 
-              className="bg-[#111512] border border-[#252C26] rounded-xl p-6 relative overflow-hidden"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-[#161B18] border border-[#252C26] flex items-center justify-center text-[#B7F36B]">
-                    <GraduationCap className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#F1F4EE]">{edu.degree}</h3>
-                    <p className="text-xs font-mono text-[#B7F36B]">{edu.institution}</p>
-                  </div>
-                </div>
-                <Badge variant="lime">{edu.period}</Badge>
+            <div key={idx} className="space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h3 className="text-lg font-bold text-[#F1F4EE]">
+                  {edu.degree}
+                </h3>
+                <span className="font-mono text-xs text-[#B7F36B]">
+                  {edu.period}
+                </span>
               </div>
 
-              <p className="text-sm text-[#9BA49B] mb-4 leading-relaxed">
+              <div className="font-mono text-xs text-[#9BA49B]">
+                {edu.institution}
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#9BA49B] leading-relaxed">
                 {edu.description}
               </p>
 
-              <div className="pt-3 border-t border-[#252C26]/70">
-                <div className="font-mono text-[11px] text-[#616D62] uppercase tracking-wider mb-2">
-                  Key Coursework & Activities
-                </div>
-                <ul className="space-y-1.5 text-xs text-[#9BA49B]">
+              <div className="pt-1">
+                <ul className="space-y-1 text-xs text-[#616D62]">
                   {edu.highlights.map((h, hIdx) => (
                     <li key={hIdx} className="flex items-start gap-2">
-                      <span className="text-[#B7F36B] font-mono mt-0.5">›</span>
+                      <span className="text-[#B7F36B] font-mono">›</span>
                       <span>{h}</span>
                     </li>
                   ))}
@@ -150,90 +96,69 @@ export const AboutPage = () => {
       </section>
 
       {/* Experience & Project Timeline */}
-      <section className="space-y-6">
+      <section className="space-y-6 border-t border-[#252C26] pt-12">
         <div>
           <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block mb-1">
             // EXPERIENCE & MILESTONES
           </span>
-          <h2 className="text-2xl font-bold text-[#F1F4EE]">
-            Experience & Project History
-          </h2>
-          <p className="text-xs font-mono text-[#616D62] mt-1">
-            // Accurately distinguished between internships, academic research, and personal projects.
+          <p className="text-xs font-mono text-[#616D62]">
+            Factual breakdown distinguishing internships, academic research, and personal work.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-10">
           {profileConfig.experience.map((exp, idx) => (
-            <div 
-              key={idx} 
-              className="bg-[#111512] border border-[#252C26] rounded-xl p-6 relative hover:border-[#39443A] transition-all"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-[#161B18] border border-[#252C26] flex items-center justify-center text-[#B7F36B]">
-                    <Briefcase className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#F1F4EE]">{exp.role}</h3>
-                    <p className="text-xs font-mono text-[#9BA49B]">
-                      <span className="text-[#F1F4EE]">{exp.organization}</span> • {exp.location}
-                    </p>
-                  </div>
+            <div key={idx} className="space-y-2.5">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#F1F4EE]">
+                    {exp.role}
+                  </h3>
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#111512] border border-[#252C26] text-[#9BA49B]">
+                    {exp.type}
+                  </span>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <Badge variant={exp.type.includes('Internship') ? 'lime' : 'default'}>
-                    {exp.type}
-                  </Badge>
-                  <span className="font-mono text-xs text-[#616D62]">{exp.period}</span>
-                </div>
+                <span className="font-mono text-xs text-[#616D62]">
+                  {exp.period}
+                </span>
               </div>
 
-              <p className="text-sm text-[#9BA49B] mb-4 leading-relaxed">
+              <div className="font-mono text-xs text-[#9BA49B]">
+                {exp.organization} · {exp.location}
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#9BA49B] leading-relaxed">
                 {exp.description}
               </p>
 
               {exp.achievements && (
-                <div className="pt-3 border-t border-[#252C26]/70">
-                  <ul className="space-y-1.5 text-xs text-[#9BA49B]">
-                    {exp.achievements.map((item, aIdx) => (
-                      <li key={aIdx} className="flex items-start gap-2">
-                        <span className="text-[#B7F36B] font-mono mt-0.5">›</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <ul className="space-y-1 pt-1 text-xs text-[#616D62]">
+                  {exp.achievements.map((a, aIdx) => (
+                    <li key={aIdx} className="flex items-start gap-2">
+                      <span className="text-[#B7F36B] font-mono">›</span>
+                      <span>{a}</span>
+                    </li>
+                  ))}
+                </ul>
               )}
             </div>
           ))}
         </div>
       </section>
 
-      {/* Technical Interests */}
-      <section className="space-y-6">
-        <div>
-          <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block mb-1">
-            // INTELLECTUAL FOCUS
-          </span>
-          <h2 className="text-2xl font-bold text-[#F1F4EE]">
-            Technical Interests
-          </h2>
-        </div>
+      {/* Current Technical Interests */}
+      <section className="space-y-6 border-t border-[#252C26] pt-12">
+        <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block">
+          // INTELLECTUAL INTERESTS
+        </span>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {profileConfig.technicalInterests.map((interest, idx) => (
-            <div 
-              key={idx}
-              className="bg-[#111512] border border-[#252C26] rounded-xl p-6 space-y-2 hover:border-[#39443A] transition-all"
-            >
-              <div className="flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-[#B7F36B]" />
-                <h3 className="text-base font-bold text-[#F1F4EE]">
-                  {interest.title}
-                </h3>
-              </div>
+            <div key={idx} className="space-y-1.5">
+              <h3 className="text-sm font-bold text-[#F1F4EE]">
+                {interest.title}
+              </h3>
               <p className="text-xs text-[#9BA49B] leading-relaxed">
                 {interest.description}
               </p>
@@ -242,36 +167,15 @@ export const AboutPage = () => {
         </div>
       </section>
 
-      {/* Career Goals */}
-      <section className="bg-gradient-to-r from-[#111512] to-[#161B18] border border-[#252C26] rounded-xl p-6 sm:p-8 space-y-4">
-        <div className="flex items-center gap-2">
-          <Target className="w-5 h-5 text-[#B7F36B]" />
-          <h2 className="text-xl font-bold text-[#F1F4EE]">
-            Career Goals & Aspirations
-          </h2>
-        </div>
-
-        <p className="text-sm text-[#9BA49B] leading-relaxed">
-          {profileConfig.careerGoals.summary}
-        </p>
-
-        <div className="pt-2">
-          <div className="font-mono text-[11px] text-[#616D62] uppercase tracking-wider mb-2">
-            Key Objectives:
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {profileConfig.careerGoals.milestones.map((m, mIdx) => (
-              <div 
-                key={mIdx} 
-                className="bg-[#0B0D0C] border border-[#252C26] rounded-lg p-3 text-xs text-[#F1F4EE] flex items-start gap-2"
-              >
-                <span className="font-mono text-[#B7F36B] font-bold">0{mIdx + 1}.</span>
-                <span>{m}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* CTA Row */}
+      <div className="pt-8 border-t border-[#252C26] flex items-center justify-between">
+        <Button to="/projects" variant="primary" size="md" icon={ArrowRight} iconPosition="right">
+          Explore Projects
+        </Button>
+        <Button to="/contact" variant="outline" size="md">
+          Get in Touch
+        </Button>
+      </div>
 
     </div>
   );

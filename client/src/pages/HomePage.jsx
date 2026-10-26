@@ -1,20 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ArrowRight, 
-  Terminal, 
-  Layers, 
-  GraduationCap, 
-  Briefcase, 
-  ExternalLink,
-  Code2,
-  FolderGit2
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import TerminalHero from '../components/hero/TerminalHero';
 import ProjectCard from '../components/projects/ProjectCard';
 import SkillCategoryCard from '../components/skills/SkillCategoryCard';
 import Button from '../components/common/Button';
-import Badge from '../components/common/Badge';
 import { profileConfig } from '../data/profileConfig';
 import { skillsData } from '../data/skillsData';
 import { projectService } from '../services/projectService';
@@ -43,244 +33,144 @@ export const HomePage = () => {
   }, []);
 
   return (
-    <div className="space-y-24 md:space-y-32">
+    <div className="space-y-28 md:space-y-36">
       
-      {/* 1. Terminal Boot Hero Section */}
+      {/* 1. Signature Cinematic Hero with Interactive 3D */}
       <TerminalHero />
 
-      {/* 2. About Preview Section */}
+      {/* 2. Editorial About Briefing */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#111512] border border-[#252C26] rounded-2xl p-8 md:p-12 relative overflow-hidden">
-          
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2">
-                <span className="font-mono text-xs text-[#B7F36B] tracking-wider uppercase">
-                  // 01. ABOUT ME
-                </span>
-                <span className="w-8 h-[1px] bg-[#252C26]" />
-              </div>
-
-              <h2 className="text-2xl md:text-3xl font-bold text-[#F1F4EE]">
-                Engineering with structure, precision, and architectural discipline.
-              </h2>
-
-              <p className="text-sm md:text-base text-[#9BA49B] leading-relaxed">
-                {profileConfig.extendedBio}
-              </p>
-
-              <div className="pt-2">
-                <Button to="/about" variant="outline" size="sm" icon={ArrowRight} iconPosition="right">
-                  Read Full Profile & Timeline
-                </Button>
-              </div>
-            </div>
-
-            <div className="md:col-span-4 border-t md:border-t-0 md:border-l border-[#252C26] pt-6 md:pt-0 md:pl-8 space-y-4 font-mono text-xs">
-              <div className="text-[#616D62] uppercase tracking-wider text-[10px]">
-                KEY SPECS
-              </div>
-              <div className="space-y-2">
-                <div className="flex justify-between items-center py-1 border-b border-[#252C26]/50">
-                  <span className="text-[#9BA49B]">Focus</span>
-                  <span className="text-[#F1F4EE]">Full-Stack / ML</span>
-                </div>
-                <div className="flex justify-between items-center py-1 border-b border-[#252C26]/50">
-                  <span className="text-[#9BA49B]">Status</span>
-                  <span className="text-[#B7F36B] font-semibold">{profileConfig.availability.statusText}</span>
-                </div>
-                <div className="flex justify-between items-center py-1 border-b border-[#252C26]/50">
-                  <span className="text-[#9BA49B]">Education</span>
-                  <span className="text-[#F1F4EE]">B.Tech CSE</span>
-                </div>
-                <div className="flex justify-between items-center py-1">
-                  <span className="text-[#9BA49B]">Location</span>
-                  <span className="text-[#F1F4EE]">{profileConfig.availability.location}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 3. Skills Preview Section */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 mb-2">
-              <span className="font-mono text-xs text-[#B7F36B] tracking-wider uppercase">
-                // 02. TECHNICAL SKILLS
-              </span>
-              <span className="w-8 h-[1px] bg-[#252C26]" />
-            </div>
-            <h2 className="text-3xl font-bold text-[#F1F4EE]">
-              Core Competencies & Stack
+        <div className="border-t border-[#252C26] pt-12 md:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline">
+          <div className="lg:col-span-4">
+            <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block">
+              // 01. INTRODUCTION
+            </span>
+            <h2 className="text-2xl font-bold text-[#F1F4EE] mt-2">
+              Engineering with clarity and systems discipline.
             </h2>
           </div>
 
-          <Button to="/skills" variant="ghost" size="sm" icon={ArrowRight} iconPosition="right">
-            Explore All Categories
-          </Button>
-        </div>
+          <div className="lg:col-span-8 space-y-5 text-sm sm:text-base text-[#9BA49B] leading-relaxed">
+            <p>
+              I build web applications and distributed software architectures that balance engineering rigor with minimal, human-centered interfaces. My focus spans performant React SPAs, robust Node.js/Express backends, and applied machine learning models.
+            </p>
+            <p>
+              Rather than assembling generic templates, I take pride in understanding what happens across the full stack — from network requests and database indexes to browser paint cycles and smooth 3D interactions.
+            </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {skillsData.slice(0, 3).map((cat, idx) => (
-            <SkillCategoryCard key={idx} category={cat} />
-          ))}
+            <div className="pt-2">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#F1F4EE] hover:text-[#B7F36B] transition-colors"
+              >
+                <span>Read Background & Education</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 4. Featured Projects Section */}
+      {/* 3. Featured Projects Showcase (Editorial Asymmetric Layout) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 border-b border-[#252C26] pb-5">
           <div>
-            <div className="inline-flex items-center gap-2 mb-2">
-              <span className="font-mono text-xs text-[#B7F36B] tracking-wider uppercase">
-                // 03. SELECTED WORK
-              </span>
-              <span className="w-8 h-[1px] bg-[#252C26]" />
-            </div>
-            <h2 className="text-3xl font-bold text-[#F1F4EE]">
+            <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block mb-1">
+              // 02. SELECTED WORK
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#F1F4EE]">
               Featured Engineering Projects
             </h2>
-            <p className="text-sm text-[#9BA49B] mt-2">
-              Real codebases addressing analytics, computer vision, and distributed storage.
-            </p>
           </div>
 
-          <Button to="/projects" variant="primary" size="sm" icon={ArrowRight} iconPosition="right">
-            Browse All Projects
-          </Button>
+          <Link
+            to="/projects"
+            className="text-xs font-mono text-[#9BA49B] hover:text-[#B7F36B] transition-colors inline-flex items-center gap-1.5"
+          >
+            <span>All Projects</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
         {loadingProjects ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="bg-[#111512] border border-[#252C26] rounded-xl p-6 h-80 animate-pulse">
-                <div className="w-full h-40 bg-[#161B18] rounded-lg mb-4" />
-                <div className="h-4 bg-[#161B18] rounded w-3/4 mb-2" />
-                <div className="h-3 bg-[#161B18] rounded w-1/2" />
-              </div>
-            ))}
+          <div className="space-y-6 animate-pulse">
+            <div className="h-96 bg-[#111512] rounded-xl border border-[#252C26]" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="h-64 bg-[#111512] rounded-xl border border-[#252C26]" />
+              <div className="h-64 bg-[#111512] rounded-xl border border-[#252C26]" />
+            </div>
           </div>
         ) : featuredProjects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProjects.slice(0, 3).map((project) => (
-              <ProjectCard key={project._id || project.slug} project={project} />
-            ))}
+          <div className="space-y-8">
+            {/* Lead Prominent Project Card */}
+            <ProjectCard project={featuredProjects[0]} isLead={true} />
+
+            {/* Supporting Project Cards */}
+            {featuredProjects.length > 1 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {featuredProjects.slice(1, 3).map((proj) => (
+                  <ProjectCard key={proj._id || proj.slug} project={proj} />
+                ))}
+              </div>
+            )}
           </div>
         ) : (
-          <div className="bg-[#111512] border border-[#252C26] rounded-xl p-12 text-center">
-            <p className="text-sm font-mono text-[#9BA49B]">No featured projects listed yet.</p>
+          <div className="bg-[#111512] border border-[#252C26] rounded-xl p-12 text-center text-xs font-mono text-[#9BA49B]">
+            No featured projects listed.
           </div>
         )}
       </section>
 
-      {/* 5. Education & Experience Preview */}
+      {/* 4. Skills Section */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <div className="inline-flex items-center gap-2 mb-2">
-            <span className="font-mono text-xs text-[#B7F36B] tracking-wider uppercase">
-              // 04. BACKGROUND
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 border-b border-[#252C26] pb-5">
+          <div>
+            <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block mb-1">
+              // 03. CAPABILITIES
             </span>
-            <span className="w-8 h-[1px] bg-[#252C26]" />
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#F1F4EE]">
+              Technical Skills & Tooling
+            </h2>
           </div>
-          <h2 className="text-3xl font-bold text-[#F1F4EE]">
-            Education & Project Milestones
-          </h2>
-          <p className="text-xs font-mono text-[#616D62] mt-1">
-            // Clearly classified into academic projects, open source, and formal employment.
-          </p>
+
+          <Link
+            to="/skills"
+            className="text-xs font-mono text-[#9BA49B] hover:text-[#B7F36B] transition-colors inline-flex items-center gap-1.5"
+          >
+            <span>Full Overview</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          {/* Education Card */}
-          <div className="bg-[#111512] border border-[#252C26] rounded-xl p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-8 h-8 rounded bg-[#161B18] border border-[#252C26] flex items-center justify-center text-[#B7F36B]">
-                  <GraduationCap className="w-4 h-4" />
-                </div>
-                <Badge variant="lime">Formal Education</Badge>
-              </div>
-
-              <h3 className="text-lg font-bold text-[#F1F4EE]">
-                {profileConfig.education[0].degree}
-              </h3>
-              <p className="text-xs font-mono text-[#B7F36B] mt-1">
-                {profileConfig.education[0].institution} • {profileConfig.education[0].period}
-              </p>
-
-              <p className="text-xs text-[#9BA49B] mt-3 leading-relaxed">
-                {profileConfig.education[0].description}
-              </p>
-            </div>
-
-            <div className="pt-4 mt-4 border-t border-[#252C26]">
-              <Link to="/about" className="text-xs font-mono text-[#B7F36B] hover:underline flex items-center gap-1">
-                <span>View Full Curriculum & Coursework</span>
-                <ArrowRight className="w-3 h-3" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Work & Project Milestones Card */}
-          <div className="bg-[#111512] border border-[#252C26] rounded-xl p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-8 h-8 rounded bg-[#161B18] border border-[#252C26] flex items-center justify-center text-[#B7F36B]">
-                  <Briefcase className="w-4 h-4" />
-                </div>
-                <Badge variant="default">{profileConfig.experience[0].type}</Badge>
-              </div>
-
-              <h3 className="text-lg font-bold text-[#F1F4EE]">
-                {profileConfig.experience[0].role}
-              </h3>
-              <p className="text-xs font-mono text-[#B7F36B] mt-1">
-                {profileConfig.experience[0].organization} • {profileConfig.experience[0].period}
-              </p>
-
-              <p className="text-xs text-[#9BA49B] mt-3 leading-relaxed">
-                {profileConfig.experience[0].description}
-              </p>
-            </div>
-
-            <div className="pt-4 mt-4 border-t border-[#252C26]">
-              <Link to="/about" className="text-xs font-mono text-[#B7F36B] hover:underline flex items-center gap-1">
-                <span>Review Academic & Research Milestones</span>
-                <ArrowRight className="w-3 h-3" />
-              </Link>
-            </div>
-          </div>
-
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {skillsData.slice(0, 3).map((category, idx) => (
+            <SkillCategoryCard key={idx} category={category} />
+          ))}
         </div>
       </section>
 
-      {/* 6. Contact CTA Banner */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <div className="bg-gradient-to-r from-[#111512] via-[#161B18] to-[#111512] border border-[#252C26] rounded-2xl p-8 sm:p-12 text-center relative overflow-hidden border-glow">
-          <div className="max-w-2xl mx-auto space-y-4">
-            <Badge variant="lime" dot className="mb-2">
-              Status: Available
-            </Badge>
+      {/* 5. Quiet, Confident Closing CTA */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <div className="border border-[#252C26] bg-[#111512] rounded-2xl p-8 sm:p-14 relative overflow-hidden">
+          <div className="max-w-2xl space-y-4">
+            <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider">
+              // 04. GET IN TOUCH
+            </span>
 
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#F1F4EE]">
-              Let’s collaborate on your next project.
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#F1F4EE] leading-tight">
+              Have a project or open role in mind? Let’s connect.
             </h2>
 
-            <p className="text-sm sm:text-base text-[#9BA49B]">
-              Whether you have an open engineering role, a research problem, or want to discuss architecture, feel free to send a message.
+            <p className="text-sm sm:text-base text-[#9BA49B] leading-relaxed">
+              I am open to software engineering opportunities, collaborative research, and interesting technical challenges.
             </p>
 
-            <div className="pt-4 flex flex-wrap justify-center gap-4">
-              <Button to="/contact" variant="primary" size="lg" icon={ArrowRight} iconPosition="right">
-                Initiate Conversation
+            <div className="pt-4 flex flex-wrap items-center gap-4">
+              <Button to="/contact" variant="primary" size="md" icon={ArrowRight} iconPosition="right">
+                Transmit a Message
               </Button>
-              <Button to="/projects" variant="outline" size="lg">
-                Inspect Codebases
+              <Button to="/projects" variant="outline" size="md">
+                Browse All Codebases
               </Button>
             </div>
           </div>

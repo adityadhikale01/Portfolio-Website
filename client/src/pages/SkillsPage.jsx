@@ -17,22 +17,22 @@ export const SkillsPage = () => {
       
       {/* Header */}
       <PageHeader
-        tag="TECHNICAL ARSENAL"
-        title="Skills, Frameworks & Tooling"
-        subtitle="A factual breakdown of practical technical competencies across frontend, backend, databases, programming languages, and machine learning."
+        tag="SKILLS"
+        title="Technical Skills & Competencies"
+        subtitle="A factual breakdown of practical engineering tools and frameworks applied across full-stack development, systems, and machine learning."
       />
 
-      {/* Category Filter Pills */}
+      {/* Subtle Category Filter Pills */}
       <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-[#252C26]">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveFilter(cat)}
             type="button"
-            className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-200 ${
+            className={`px-3 py-1 rounded text-xs font-mono transition-colors ${
               activeFilter === cat
-                ? 'bg-[#B7F36B] text-[#0B0D0C] font-semibold shadow-[0_0_12px_rgba(183,243,107,0.2)]'
-                : 'bg-[#111512] text-[#9BA49B] hover:text-[#F1F4EE] border border-[#252C26] hover:border-[#39443A]'
+                ? 'bg-[#161B18] text-[#B7F36B] border border-[#B7F36B]/40 font-medium'
+                : 'text-[#9BA49B] hover:text-[#F1F4EE] hover:bg-[#111512] border border-transparent'
             }`}
           >
             {cat}
@@ -47,17 +47,9 @@ export const SkillsPage = () => {
         ))}
       </div>
 
-      {/* Philosophy Callout Note */}
-      <div className="bg-[#111512] border border-[#252C26] rounded-xl p-6 text-xs text-[#9BA49B] leading-relaxed flex items-start gap-3">
-        <span className="font-mono text-[#B7F36B] text-base shrink-0">ℹ</span>
-        <div>
-          <span className="text-[#F1F4EE] font-semibold font-mono block mb-1">
-            Proficiency Transparency Note
-          </span>
-          <p>
-            This portfolio does not assign arbitrary percentages or claim 100% mastery. Each listed technology represents actively studied and applied engineering tools verified through project codebases and academic coursework.
-          </p>
-        </div>
+      {/* Restrained Factual Note */}
+      <div className="pt-6 border-t border-[#252C26] text-xs font-mono text-[#616D62] max-w-2xl">
+        // All competencies represent tools applied directly in projects and university coursework. No arbitrary percentage scores or claims of complete mastery.
       </div>
 
     </div>

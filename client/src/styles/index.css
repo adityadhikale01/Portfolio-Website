@@ -7,53 +7,71 @@
     color-scheme: dark;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: #0B0D0C;
     color: #F1F4EE;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
-  /* Custom Cyber-Minimalist Scrollbar */
+  /* Refined, understated custom scrollbar */
   ::-webkit-scrollbar {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
     background: #0B0D0C;
   }
   ::-webkit-scrollbar-thumb {
     background: #252C26;
-    border-radius: 4px;
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #39443A;
   }
+
+  /* Selection highlight using restrained lime tint */
+  ::selection {
+    background-color: rgba(183, 243, 107, 0.25);
+    color: #F1F4EE;
+  }
 }
 
-/* Cyber Grid Background Pattern */
-.cyber-grid {
-  background-size: 40px 40px;
+/* Subtle, expansive background depth (restrained, no floating noisy particles) */
+.subtle-grid {
+  background-size: 64px 64px;
   background-image: 
-    linear-gradient(to right, rgba(37, 44, 38, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 44, 38, 0.35) 1px, transparent 1px);
+    linear-gradient(to right, rgba(37, 44, 38, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 44, 38, 0.18) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 60%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 60%, transparent 100%);
 }
 
-/* Ambient Radial Glow */
-.ambient-glow {
-  background: radial-gradient(circle 500px at 50% 10%, rgba(183, 243, 107, 0.05), transparent 70%);
+/* Soft ambient lighting — calm, non-neon, single focal point */
+.ambient-glow-soft {
+  background: radial-gradient(circle 600px at 50% 0%, rgba(183, 243, 107, 0.04), transparent 70%);
 }
 
-.ambient-glow-secondary {
-  background: radial-gradient(circle 600px at 80% 60%, rgba(183, 243, 107, 0.03), transparent 75%);
+/* Thin editorial divider */
+.hairline-border {
+  border-color: #252C26;
 }
 
-/* Thin Glow Borders */
-.border-glow {
-  box-shadow: 0 0 15px -3px rgba(183, 243, 107, 0.07);
+/* Micro-interaction card hover */
+.card-hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
-
-.border-glow:hover {
-  box-shadow: 0 0 25px -2px rgba(183, 243, 107, 0.15);
+.card-hover-lift:hover {
+  transform: translateY(-3px);
+  border-color: #39443A;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
 }
 
 /* Accessibility: Respect Reduced Motion */
