@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-Stack Developer Portfolio (React Vite + Express + MongoDB)",
+  "scripts": {
+    "client:dev": "npm --prefix client run dev",
+    "client:build": "npm --prefix client run build",
+    "server:dev": "npm --prefix server run dev",
+    "server:start": "npm --prefix server run start",
+    "server:seed": "npm --prefix server run seed",
+    "server:test": "npm --prefix server run test",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server run test"
+  },
+  "keywords": ["portfolio", "full-stack", "react", "express", "mongodb", "tailwind"]
+}

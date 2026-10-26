@@ -1,0 +1,395 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { 
+  Shield, 
+  FolderPlus, 
+  Mail, 
+  Layers, 
+  LogOut, 
+  Edit3, 
+  Trash2, 
+  Check, 
+  ExternalLink,
+  Plus,
+  RefreshCw,
+  Clock,
+  Eye
+} from 'lucide-react';
+import { authService } from '../../services/authService';
+import { projectService } from '../../services/projectService';
+import { contactService } from '../../services/contactService';
+import Button from '../../components/common/Button';
+import Badge from '../../components/common/Badge';
+import ProjectModal from '../../components/admin/ProjectModal';
+
+export const AdminDashboardPage = () => {
+  const navigate = useNavigate();
+  const [adminUser, setAdminUser] = useState(null);
+  const [activeTab, setActiveTab] = useState('projects'); // 'projects' | 'messages'
+  
+  const [projects, setProjects] = useState([]);
+  const [messages, setMessages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  // Modal State
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editingProject, setEditingProject] = useState(null);
+
+  // Verify authentication on mount
+  useEffect(() => {
+    const checkAuth = async () => {
+      if (!authService.isAuthenticated()) {
+        navigate('/admin/login');
+        return;
+      }
+
+      try {
+        const user = await authService.getMe();
+        setAdminUser(user);
+        await loadData();
+      } catch (err) {
+        console.error('[Admin Auth Check Failed]:', err);
+        navigate('/admin/login');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    checkAuth();
+  }, [navigate]);
+
+  const loadData = async () => {
+    setError('');
+    try {
+      const [projs, msgs] = await Promise.all([
+        projectService.getProjects(),
+        contactService.getMessages()
+      ]);
+      setProjects(projs);
+      setMessages(msgs);
+    } catch (err) {
+      console.error('[Admin Load Data Error]:', err);
+      setError(err.message || 'Failed to synchronize with server.');
+    }
+  };
+
+  const handleLogout = async () => {
+    await authService.logout();
+    navigate('/admin/login');
+  };
+
+  const handleOpenCreateModal = () => {
+    setEditingProject(null);
+    setModalOpen(true);
+  };
+
+  const handleOpenEditModal = (proj) => {
+    setEditingProject(proj);
+    setModalOpen(true);
+  };
+
+  const handleSaveProject = async (formData) => {
+    if (editingProject && editingProject._id) {
+      await projectService.updateProject(editingProject._id, formData);
+    } else {
+      await projectService.createProject(formData);
+    }
+    await loadData();
+  };
+
+  const handleDeleteProject = async (id, title) => {
+    if (!window.confirm(`Are you sure you want to delete project: "${title}"?`)) {
+      return;
+    }
+    try {
+      await projectService.deleteProject(id);
+      await loadData();
+    } catch (err) {
+      alert(`Delete failed: ${err.message}`);
+    }
+  };
+
+  const handleMarkAsRead = async (id) => {
+    try {
+      await contactService.markAsRead(id);
+      await loadData();
+    } catch (err) {
+      alert(`Failed to update status: ${err.message}`);
+    }
+  };
+
+  const handleDeleteMessage = async (id) => {
+    if (!window.confirm('Delete this message permanently?')) {
+      return;
+    }
+    try {
+      await contactService.deleteMessage(id);
+      await loadData();
+    } catch (err) {
+      alert(`Failed to delete message: ${err.message}`);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 py-24 text-center space-y-4">
+        <div className="w-8 h-8 border-2 border-[#B7F36B] border-t-transparent rounded-full animate-spin mx-auto" />
+        <p className="font-mono text-xs text-[#9BA49B]">Verifying administrator credentials...</p>
+      </div>
+    );
+  }
+
+  const unreadCount = messages.filter(m => !m.isRead).length;
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      
+      {/* Top Admin Bar */}
+      <div className="bg-[#111512] border border-[#252C26] rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded bg-[#161B18] border border-[#252C26] flex items-center justify-center text-[#B7F36B]">
+            <Shield className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="text-base font-bold text-[#F1F4EE] font-mono">
+                Admin Control Console
+              </h1>
+              <Badge variant="lime" dot>Live</Badge>
+            </div>
+            <p className="text-xs font-mono text-[#616D62]">
+              Logged in as: <span className="text-[#9BA49B]">{adminUser?.email || 'admin@portfolio.local'}</span>
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+          <Button onClick={loadData} variant="outline" size="sm" icon={RefreshCw}>
+            Refresh
+          </Button>
+          <Button onClick={handleLogout} variant="ghost" size="sm" icon={LogOut}>
+            Sign Out
+          </Button>
+        </div>
+      </div>
+
+      {/* Tabs Navigation */}
+      <div className="flex items-center gap-3 border-b border-[#252C26] pb-2">
+        <button
+          onClick={() => setActiveTab('projects')}
+          className={`px-4 py-2 rounded-lg font-mono text-xs flex items-center gap-2 transition-all ${
+            activeTab === 'projects'
+              ? 'bg-[#B7F36B] text-[#0B0D0C] font-semibold'
+              : 'text-[#9BA49B] hover:text-[#F1F4EE] hover:bg-[#111512]'
+          }`}
+        >
+          <Layers className="w-4 h-4" />
+          <span>Projects ({projects.length})</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('messages')}
+          className={`px-4 py-2 rounded-lg font-mono text-xs flex items-center gap-2 transition-all ${
+            activeTab === 'messages'
+              ? 'bg-[#B7F36B] text-[#0B0D0C] font-semibold'
+              : 'text-[#9BA49B] hover:text-[#F1F4EE] hover:bg-[#111512]'
+          }`}
+        >
+          <Mail className="w-4 h-4" />
+          <span>Messages ({messages.length})</span>
+          {unreadCount > 0 && (
+            <span className="px-1.5 py-0.2 rounded bg-amber-400 text-black font-bold text-[10px]">
+              {unreadCount} new
+            </span>
+          )}
+        </button>
+      </div>
+
+      {/* Tab 1: Projects Management */}
+      {activeTab === 'projects' && (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-lg font-bold text-[#F1F4EE]">Repository Projects</h2>
+              <p className="text-xs text-[#9BA49B]">
+                Create, inspect, modify, or archive projects displayed on the public showcase.
+              </p>
+            </div>
+            <Button onClick={handleOpenCreateModal} variant="primary" size="sm" icon={Plus}>
+              New Project
+            </Button>
+          </div>
+
+          <div className="bg-[#111512] border border-[#252C26] rounded-xl overflow-hidden shadow-lg">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs font-mono">
+                <thead className="bg-[#0B0D0C] border-b border-[#252C26] text-[#616D62] uppercase tracking-wider">
+                  <tr>
+                    <th className="p-4">Title & Slug</th>
+                    <th className="p-4">Category</th>
+                    <th className="p-4">Status</th>
+                    <th className="p-4">Tech Stack</th>
+                    <th className="p-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#252C26] text-[#9BA49B]">
+                  {projects.map((proj) => (
+                    <tr key={proj._id || proj.slug} className="hover:bg-[#161B18]/50 transition-colors">
+                      <td className="p-4">
+                        <div className="font-semibold text-[#F1F4EE]">{proj.title}</div>
+                        <div className="text-[11px] text-[#616D62]">/projects/{proj.slug}</div>
+                      </td>
+                      <td className="p-4">
+                        <span className="px-2 py-0.5 rounded bg-[#0B0D0C] border border-[#252C26]">
+                          {proj.category}
+                        </span>
+                      </td>
+                      <td className="p-4">
+                        {proj.isFeatured ? (
+                          <span className="text-[#B7F36B] font-semibold">Featured</span>
+                        ) : (
+                          <span className="text-[#616D62]">Standard</span>
+                        )}
+                      </td>
+                      <td className="p-4 max-w-xs truncate">
+                        {proj.techStack?.join(', ')}
+                      </td>
+                      <td className="p-4 text-right space-x-2">
+                        <Link
+                          to={`/projects/${proj.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex p-1.5 text-[#9BA49B] hover:text-[#B7F36B] hover:bg-[#0B0D0C] rounded"
+                          title="Preview public page"
+                        >
+                          <Eye className="w-4 h-4" />
+                        </Link>
+                        <button
+                          onClick={() => handleOpenEditModal(proj)}
+                          className="p-1.5 text-[#9BA49B] hover:text-[#B7F36B] hover:bg-[#0B0D0C] rounded"
+                          title="Edit project"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => handleDeleteProject(proj._id, proj.title)}
+                          className="p-1.5 text-red-400 hover:text-red-300 hover:bg-[#0B0D0C] rounded"
+                          title="Delete project"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                  {projects.length === 0 && (
+                    <tr>
+                      <td colSpan="5" className="p-8 text-center text-[#616D62]">
+                        No projects found. Click "New Project" to add your first entry.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 2: Contact Messages Inbox */}
+      {activeTab === 'messages' && (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-lg font-bold text-[#F1F4EE]">Inquiries & Transmissions</h2>
+              <p className="text-xs text-[#9BA49B]">
+                Messages submitted through the public contact form.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {messages.map((msg) => (
+              <div
+                key={msg._id}
+                className={`bg-[#111512] border rounded-xl p-5 space-y-3 transition-colors ${
+                  !msg.isRead ? 'border-[#B7F36B]/40 bg-[#161B18]/30' : 'border-[#252C26]'
+                }`}
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#252C26]/60">
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-[#F1F4EE] text-sm">{msg.name}</span>
+                    <span className="text-xs text-[#616D62] font-mono">&lt;{msg.email}&gt;</span>
+                    {!msg.isRead ? (
+                      <Badge variant="lime" dot>New</Badge>
+                    ) : (
+                      <Badge variant="muted">Read</Badge>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-3 text-xs font-mono text-[#616D62]">
+                    <div className="flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>{new Date(msg.createdAt).toLocaleString()}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="font-mono text-xs font-semibold text-[#F1F4EE]">
+                    Subject: {msg.subject}
+                  </div>
+                  <p className="text-xs text-[#9BA49B] whitespace-pre-wrap leading-relaxed bg-[#0B0D0C] p-3 rounded border border-[#252C26]">
+                    {msg.message}
+                  </p>
+                </div>
+
+                <div className="pt-2 flex items-center justify-between text-xs font-mono">
+                  <span className="text-[11px] text-[#616D62]">
+                    Sender IP: {msg.ipAddress || '127.0.0.1'}
+                  </span>
+
+                  <div className="flex items-center gap-3">
+                    {!msg.isRead && (
+                      <button
+                        onClick={() => handleMarkAsRead(msg._id)}
+                        className="text-[#B7F36B] hover:underline flex items-center gap-1"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Mark as Read</span>
+                      </button>
+                    )}
+                    <button
+                      onClick={() => handleDeleteMessage(msg._id)}
+                      className="text-red-400 hover:underline flex items-center gap-1"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {messages.length === 0 && (
+              <div className="bg-[#111512] border border-[#252C26] rounded-xl p-12 text-center text-xs font-mono text-[#616D62]">
+                No contact submissions recorded yet. Submissions from the contact form will appear here.
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Project Modal for Create / Edit */}
+      <ProjectModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        onSave={handleSaveProject}
+        project={editingProject}
+      />
+
+    </div>
+  );
+};
+
+export default AdminDashboardPage;
