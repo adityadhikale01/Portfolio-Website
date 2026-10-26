@@ -9,27 +9,28 @@ export default {
     extend: {
       colors: {
         bg: {
-          primary: '#0B0D0C',
-          surface: '#111512',
-          elevated: '#161B18',
-          card: '#131814',
-          subtle: '#1C241E'
+          primary: '#FBFBF9',
+          surface: '#FFFFFF',
+          elevated: '#F2F4F0',
+          card: '#FFFFFF',
+          subtle: '#EAECE7'
         },
         border: {
-          subtle: '#252C26',
-          hover: '#39443A',
-          lime: '#4C6332'
+          subtle: '#E2E6DE',
+          hover: '#CBD2C5',
+          lime: '#A7D47C'
         },
         accent: {
-          lime: '#B7F36B',
-          'lime-dim': 'rgba(183, 243, 107, 0.12)',
-          'lime-glow': 'rgba(183, 243, 107, 0.25)',
-          'lime-bright': '#C9FF85'
+          lime: '#3F8210',
+          'lime-dim': 'rgba(63, 130, 16, 0.08)',
+          'lime-glow': 'rgba(63, 130, 16, 0.18)',
+          'lime-bright': '#4CAF18',
+          'lime-light': '#EEF7E6'
         },
         content: {
-          primary: '#F1F4EE',
-          muted: '#9BA49B',
-          subtle: '#616D62'
+          primary: '#121512',
+          muted: '#5A655B',
+          subtle: '#7E8B7F'
         }
       },
       fontFamily: {
@@ -37,14 +38,9 @@ export default {
         mono: ['"DM Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
       },
       animation: {
-        'pulse-subtle': 'pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'terminal-cursor': 'blink 1s step-end infinite'
       },
       keyframes: {
-        pulseSubtle: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.6' }
-        },
         blink: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0' }

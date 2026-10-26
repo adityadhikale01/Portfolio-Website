@@ -3,17 +3,13 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
-
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #0B0D0C;
-    color: #F1F4EE;
+    background-color: #FBFBF9;
+    color: #121512;
     font-family: 'Manrope', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -21,57 +17,57 @@
     overflow-x: hidden;
   }
 
-  /* Refined, understated custom scrollbar */
+  /* Refined, understated custom scrollbar for light theme */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0B0D0C;
+    background: #FBFBF9;
   }
   ::-webkit-scrollbar-thumb {
-    background: #252C26;
+    background: #D8DDD4;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #39443A;
+    background: #CBD2C5;
   }
 
-  /* Selection highlight using restrained lime tint */
+  /* Selection highlight */
   ::selection {
-    background-color: rgba(183, 243, 107, 0.25);
-    color: #F1F4EE;
+    background-color: #E6F3DB;
+    color: #2F690B;
   }
 }
 
-/* Subtle, expansive background depth (restrained, no floating noisy particles) */
+/* Subtle, expansive background depth for light theme */
 .subtle-grid {
   background-size: 64px 64px;
   background-image: 
-    linear-gradient(to right, rgba(37, 44, 38, 0.18) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 44, 38, 0.18) 1px, transparent 1px);
+    linear-gradient(to right, rgba(18, 21, 18, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 21, 18, 0.035) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 60%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 60%, transparent 100%);
 }
 
-/* Soft ambient lighting — calm, non-neon, single focal point */
+/* Soft ambient lighting for light theme */
 .ambient-glow-soft {
-  background: radial-gradient(circle 600px at 50% 0%, rgba(183, 243, 107, 0.04), transparent 70%);
+  background: radial-gradient(circle 600px at 50% 0%, rgba(63, 130, 16, 0.035), transparent 70%);
 }
 
 /* Thin editorial divider */
 .hairline-border {
-  border-color: #252C26;
+  border-color: #E2E6DE;
 }
 
 /* Micro-interaction card hover */
 .card-hover-lift {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .card-hover-lift:hover {
-  transform: translateY(-3px);
-  border-color: #39443A;
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+  border-color: #CBD2C5;
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.06), 0 4px 10px -4px rgba(0, 0, 0, 0.03);
 }
 
 /* Accessibility: Respect Reduced Motion */

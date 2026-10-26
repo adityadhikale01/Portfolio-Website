@@ -7,20 +7,20 @@ export const PageHeader = ({
   className = ''
 }) => {
   return (
-    <div className={`mb-12 md:mb-16 ${className}`}>
+    <div className={`mb-10 md:mb-14 ${className}`}>
       {tag && (
-        <div className="inline-flex items-center gap-2 mb-3">
-          <span className="font-mono text-xs text-[#B7F36B] tracking-wider uppercase">
+        <div className="inline-flex items-center gap-2 mb-2.5">
+          <span className="font-mono text-xs text-[#3F8210] tracking-wider uppercase font-medium">
             // {tag}
           </span>
-          <span className="w-8 h-[1px] bg-[#252C26]" />
+          <span className="w-8 h-[1px] bg-[#E2E6DE]" />
         </div>
       )}
-      <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F1F4EE] leading-tight">
+      <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-[#121512] leading-tight">
         {title}
       </h1>
       {subtitle && (
-        <p className="mt-4 text-base md:text-lg text-[#9BA49B] max-w-2xl leading-relaxed">
+        <p className="mt-3.5 text-base md:text-lg text-[#5A655B] max-w-2xl leading-relaxed">
           {subtitle}
         </p>
       )}

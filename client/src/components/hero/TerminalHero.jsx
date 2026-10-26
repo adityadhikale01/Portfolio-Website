@@ -33,41 +33,41 @@ export const TerminalHero = () => {
           {/* Left Column: Text & Hero Content */}
           <div className="lg:col-span-7 space-y-6">
             
-            {/* 1. Compact, Functional Terminal */}
+            {/* 1. Compact, Functional Terminal (Light Theme) */}
             <motion.div 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="bg-[#111512] border border-[#252C26] rounded-md p-3.5 max-w-lg font-mono text-xs select-none"
+              className="bg-white border border-[#E2E6DE] rounded-md p-3.5 max-w-lg font-mono text-xs select-none shadow-sm"
             >
-              <div className="flex items-center gap-1.5 pb-2 mb-2 border-b border-[#252C26]/60 text-[#616D62]">
-                <span className="w-2 h-2 rounded-full bg-[#252C26]" />
-                <span className="w-2 h-2 rounded-full bg-[#252C26]" />
-                <span className="w-2 h-2 rounded-full bg-[#252C26]" />
-                <span className="ml-2 text-[10px] text-[#9BA49B]">terminal · sh</span>
+              <div className="flex items-center gap-1.5 pb-2 mb-2 border-b border-[#E2E6DE] text-[#7E8B7F]">
+                <span className="w-2 h-2 rounded-full bg-[#E2E6DE]" />
+                <span className="w-2 h-2 rounded-full bg-[#E2E6DE]" />
+                <span className="w-2 h-2 rounded-full bg-[#E2E6DE]" />
+                <span className="ml-2 text-[10px] text-[#5A655B]">terminal · sh</span>
               </div>
 
               <div className="space-y-1.5">
-                <div className="text-[#9BA49B]">
-                  <span className="text-[#B7F36B]">$ whoami</span>
+                <div className="text-[#5A655B]">
+                  <span className="text-[#3F8210] font-semibold">$ whoami</span>
                 </div>
                 
                 {terminalStep >= 1 && (
-                  <div className="text-[#F1F4EE] pl-3 border-l border-[#252C26]">
+                  <div className="text-[#121512] pl-3 border-l-2 border-[#E2E6DE]">
                     Developer · Problem Solver · ML Enthusiast
                   </div>
                 )}
 
                 {terminalStep >= 2 && (
-                  <div className="text-[#9BA49B] pt-0.5">
-                    <span className="text-[#B7F36B]">$ status</span>
+                  <div className="text-[#5A655B] pt-0.5">
+                    <span className="text-[#3F8210] font-semibold">$ status</span>
                   </div>
                 )}
 
                 {terminalStep >= 3 && (
-                  <div className="text-[#9BA49B] pl-3 border-l border-[#252C26] flex items-center gap-2">
-                    <span className="text-[#F1F4EE]">Building useful things with code.</span>
-                    <span className="inline-block w-1.5 h-3 bg-[#B7F36B] animate-terminal-cursor" />
+                  <div className="text-[#5A655B] pl-3 border-l-2 border-[#E2E6DE] flex items-center gap-2">
+                    <span className="text-[#121512]">Building useful things with code.</span>
+                    <span className="inline-block w-1.5 h-3 bg-[#3F8210] animate-terminal-cursor" />
                   </div>
                 )}
               </div>
@@ -78,10 +78,10 @@ export const TerminalHero = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F1F4EE] leading-[1.12]"
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#121512] leading-[1.12]"
             >
               Building digital experiences with{' '}
-              <span className="text-[#B7F36B]">code and curiosity.</span>
+              <span className="text-[#3F8210]">code and curiosity.</span>
             </motion.h1>
 
             {/* 3. Concise Supporting Text (1-2 sentences) */}
@@ -89,7 +89,7 @@ export const TerminalHero = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-base sm:text-lg text-[#9BA49B] max-w-xl leading-relaxed"
+              className="text-base sm:text-lg text-[#5A655B] max-w-xl leading-relaxed"
             >
               Intermediate developer focused on distributed architectures, full-stack systems, and machine learning pipelines. Crafting resilient web applications with clean, intentional design.
             </motion.p>
@@ -114,7 +114,7 @@ export const TerminalHero = () => {
                   href={profileConfig.socialLinks.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 text-[#9BA49B] hover:text-[#B7F36B] transition-colors focus:outline-none focus:ring-1 focus:ring-[#B7F36B] rounded"
+                  className="p-2 text-[#5A655B] hover:text-[#3F8210] transition-colors focus:outline-none focus:ring-1 focus:ring-[#3F8210] rounded"
                   aria-label="GitHub Profile"
                 >
                   <Github className="w-5 h-5" />
@@ -123,7 +123,7 @@ export const TerminalHero = () => {
                   href={profileConfig.socialLinks.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 text-[#9BA49B] hover:text-[#B7F36B] transition-colors focus:outline-none focus:ring-1 focus:ring-[#B7F36B] rounded"
+                  className="p-2 text-[#5A655B] hover:text-[#3F8210] transition-colors focus:outline-none focus:ring-1 focus:ring-[#3F8210] rounded"
                   aria-label="LinkedIn Profile"
                 >
                   <Linkedin className="w-5 h-5" />

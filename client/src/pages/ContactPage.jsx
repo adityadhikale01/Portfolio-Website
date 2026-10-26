@@ -26,33 +26,33 @@ export const ContactPage = () => {
         <div className="lg:col-span-5 space-y-6">
           
           {/* Availability Brief */}
-          <div className="bg-[#111512] border border-[#252C26] rounded-xl p-6 space-y-3">
+          <div className="bg-white border border-[#E2E6DE] rounded-xl p-6 space-y-3 shadow-sm">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#B7F36B] animate-pulse" />
-              <span className="font-mono text-xs text-[#B7F36B] font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#3F8210] animate-pulse" />
+              <span className="font-mono text-xs text-[#3F8210] font-semibold">
                 CURRENT STATUS
               </span>
             </div>
 
-            <p className="text-sm font-medium text-[#F1F4EE]">
+            <p className="text-sm font-medium text-[#121512]">
               {profileConfig.availability.statusText}
             </p>
 
-            <div className="space-y-2 pt-2 border-t border-[#252C26] text-xs font-mono text-[#9BA49B]">
+            <div className="space-y-2 pt-2 border-t border-[#E2E6DE] text-xs font-mono text-[#5A655B]">
               <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#616D62]" />
+                <MapPin className="w-3.5 h-3.5 text-[#7E8B7F]" />
                 <span>{profileConfig.availability.location}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-[#616D62]" />
-                <span>Response time: within 24 hours</span>
+                <Clock className="w-3.5 h-3.5 text-[#7E8B7F]" />
+                <span>Typical response time: within 24 hours</span>
               </div>
             </div>
           </div>
 
           {/* Direct Channels */}
-          <div className="bg-[#111512] border border-[#252C26] rounded-xl p-6 space-y-3">
-            <span className="font-mono text-[10px] text-[#616D62] uppercase tracking-wider block">
+          <div className="bg-white border border-[#E2E6DE] rounded-xl p-6 space-y-3 shadow-sm">
+            <span className="font-mono text-[10px] text-[#7E8B7F] uppercase tracking-wider block font-medium">
               CHANNELS
             </span>
 
@@ -61,40 +61,40 @@ export const ContactPage = () => {
                 href={profileConfig.socialLinks.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-2 rounded bg-[#0B0D0C] border border-[#252C26] hover:border-[#39443A] text-[#9BA49B] hover:text-[#F1F4EE] transition-colors"
+                className="flex items-center justify-between p-2.5 rounded bg-[#FBFBF9] border border-[#E2E6DE] hover:border-[#CBD2C5] text-[#5A655B] hover:text-[#121512] transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <Github className="w-4 h-4 text-[#B7F36B]" />
+                  <Github className="w-4 h-4 text-[#3F8210]" />
                   <span>GitHub</span>
                 </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#616D62]" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#7E8B7F]" />
               </a>
 
               <a
                 href={profileConfig.socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-2 rounded bg-[#0B0D0C] border border-[#252C26] hover:border-[#39443A] text-[#9BA49B] hover:text-[#F1F4EE] transition-colors"
+                className="flex items-center justify-between p-2.5 rounded bg-[#FBFBF9] border border-[#E2E6DE] hover:border-[#CBD2C5] text-[#5A655B] hover:text-[#121512] transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <Linkedin className="w-4 h-4 text-[#B7F36B]" />
+                  <Linkedin className="w-4 h-4 text-[#3F8210]" />
                   <span>LinkedIn</span>
                 </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#616D62]" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#7E8B7F]" />
               </a>
 
-              <div className="flex items-center justify-between p-2 rounded bg-[#0B0D0C] border border-[#252C26] text-[#9BA49B]">
+              <div className="flex items-center justify-between p-2.5 rounded bg-[#FBFBF9] border border-[#E2E6DE] text-[#5A655B]">
                 <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#B7F36B]" />
+                  <Mail className="w-4 h-4 text-[#3F8210]" />
                   <span className="truncate max-w-[180px]">{profileConfig.socialLinks.email}</span>
                 </div>
-                <span className="text-[10px] text-[#616D62]">Direct</span>
+                <span className="text-[10px] text-[#7E8B7F]">Direct</span>
               </div>
             </div>
           </div>
 
           {/* Anti-Spam & Backend Notice */}
-          <div className="text-[11px] font-mono text-[#616D62] leading-relaxed px-1">
+          <div className="text-[11px] font-mono text-[#7E8B7F] leading-relaxed px-1">
             // Submissions are secured via express-rate-limit and stored directly in MongoDB. No tracking pixels or third-party cookies.
           </div>
 

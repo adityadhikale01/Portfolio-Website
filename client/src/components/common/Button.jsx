@@ -16,19 +16,19 @@ export const Button = ({
   className = '',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-mono font-medium rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#0B0D0C] disabled:opacity-50 disabled:cursor-not-allowed select-none';
+  const baseStyles = 'inline-flex items-center justify-center font-mono font-medium rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#FBFBF9] disabled:opacity-50 disabled:cursor-not-allowed select-none';
 
   const sizeStyles = {
     sm: 'text-xs px-3 py-1.5 gap-1.5',
-    md: 'text-sm px-4 py-2.5 gap-2',
-    lg: 'text-base px-6 py-3.5 gap-2.5'
+    md: 'text-xs sm:text-sm px-4 py-2 gap-2',
+    lg: 'text-sm sm:text-base px-5 py-2.5 gap-2.5'
   };
 
   const variantStyles = {
-    primary: 'bg-[#B7F36B] text-[#0B0D0C] hover:bg-[#C9FF85] focus:ring-[#B7F36B] shadow-[0_0_15px_rgba(183,243,107,0.15)] active:scale-[0.98]',
-    outline: 'border border-[#252C26] bg-[#111512]/60 text-[#F1F4EE] hover:border-[#B7F36B]/60 hover:text-[#B7F36B] hover:bg-[#161B18] focus:ring-[#B7F36B]',
-    ghost: 'text-[#9BA49B] hover:text-[#F1F4EE] hover:bg-[#161B18]/60 focus:ring-[#252C26]',
-    danger: 'bg-red-500/10 border border-red-500/30 text-red-400 hover:bg-red-500/20 focus:ring-red-400'
+    primary: 'bg-[#3F8210] text-[#FFFFFF] hover:bg-[#336B0D] focus:ring-[#3F8210] shadow-[0_2px_10px_rgba(63,130,16,0.2)] active:scale-[0.98]',
+    outline: 'border border-[#E2E6DE] bg-[#FFFFFF] text-[#121512] hover:border-[#CBD2C5] hover:bg-[#F2F4F0] focus:ring-[#3F8210] shadow-sm',
+    ghost: 'text-[#5A655B] hover:text-[#121512] hover:bg-[#F2F4F0] focus:ring-[#E2E6DE]',
+    danger: 'bg-red-50 border border-red-200 text-red-600 hover:bg-red-100 focus:ring-red-400'
   };
 
   const combinedClasses = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;
@@ -38,11 +38,11 @@ export const Button = ({
       {loading ? (
         <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin mr-2" />
       ) : Icon && iconPosition === 'left' ? (
-        <Icon className={size === 'sm' ? 'w-3.5 h-3.5' : size === 'lg' ? 'w-5 h-5' : 'w-4 h-4'} />
+        <Icon className={size === 'sm' ? 'w-3.5 h-3.5' : size === 'lg' ? 'w-4 h-4' : 'w-4 h-4'} />
       ) : null}
       <span>{children}</span>
       {!loading && Icon && iconPosition === 'right' ? (
-        <Icon className={size === 'sm' ? 'w-3.5 h-3.5' : size === 'lg' ? 'w-5 h-5' : 'w-4 h-4'} />
+        <Icon className={size === 'sm' ? 'w-3.5 h-3.5' : size === 'lg' ? 'w-4 h-4' : 'w-4 h-4'} />
       ) : null}
     </>
   );

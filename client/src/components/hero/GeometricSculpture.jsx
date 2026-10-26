@@ -46,20 +46,19 @@ export const GeometricSculpture = () => {
       outerGroup = new THREE.Group();
       scene.add(outerGroup);
 
-      // --- Layer 1: Outer Refined Geodesic Wireframe (Icosahedron Detail 1) ---
+      // --- Layer 1: Outer Refined Geodesic Wireframe (Light theme graphite lines) ---
       const outerGeo = new THREE.IcosahedronGeometry(1.9, 1);
       const wireframeGeo = new THREE.WireframeGeometry(outerGeo);
       const lineMaterial = new THREE.LineBasicMaterial({
-        color: 0x252C26,
+        color: 0xA2ADA0, // Refined slate graphite for light background
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.9,
         linewidth: 1
       });
       const outerLines = new THREE.LineSegments(wireframeGeo, lineMaterial);
       outerGroup.add(outerLines);
 
-      // --- Layer 2: Glowing Lime Vertex Nodes ---
-      // Get unique vertices from outer geometry
+      // --- Layer 2: Vivid Lime Vertex Nodes ---
       const positionAttr = outerGeo.getAttribute('position');
       const uniquePointsMap = new Map();
       for (let i = 0; i < positionAttr.count; i++) {
@@ -77,23 +76,23 @@ export const GeometricSculpture = () => {
       
       // Node particle texture
       const canvas = document.createElement('canvas');
-      canvas.width = 16;
-      canvas.height = 16;
+      canvas.width = 24;
+      canvas.height = 24;
       const ctx = canvas.getContext('2d');
-      const grad = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
-      grad.addColorStop(0, '#B7F36B');
-      grad.addColorStop(0.4, 'rgba(183, 243, 107, 0.8)');
+      const grad = ctx.createRadialGradient(12, 12, 0, 12, 12, 12);
+      grad.addColorStop(0, '#3F8210');
+      grad.addColorStop(0.5, 'rgba(63, 130, 16, 0.85)');
       grad.addColorStop(1, 'transparent');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 16, 16);
+      ctx.fillRect(0, 0, 24, 24);
       const pointTexture = new THREE.CanvasTexture(canvas);
 
       const pointsMat = new THREE.PointsMaterial({
-        size: 0.08,
+        size: 0.12,
         map: pointTexture,
         transparent: true,
-        opacity: 0.9,
-        blending: THREE.AdditiveBlending,
+        opacity: 0.95,
+        blending: THREE.NormalBlending,
         depthWrite: false
       });
       vertexPoints = new THREE.Points(pointsGeo, pointsMat);
@@ -103,9 +102,9 @@ export const GeometricSculpture = () => {
       const innerGeo = new THREE.OctahedronGeometry(1.05, 0);
       const innerWireGeo = new THREE.WireframeGeometry(innerGeo);
       const innerLineMat = new THREE.LineBasicMaterial({
-        color: 0x4C6332,
+        color: 0x6E8A5E,
         transparent: true,
-        opacity: 0.45
+        opacity: 0.55
       });
       innerMesh = new THREE.LineSegments(innerWireGeo, innerLineMat);
       outerGroup.add(innerMesh);
@@ -113,20 +112,20 @@ export const GeometricSculpture = () => {
       // --- Layer 4: Central Subtle Point Node ---
       const coreGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0)]);
       const coreMat = new THREE.PointsMaterial({
-        size: 0.12,
-        color: 0xB7F36B,
+        size: 0.14,
+        color: 0x3F8210,
         transparent: true,
-        opacity: 0.6
+        opacity: 0.8
       });
       const corePoint = new THREE.Points(coreGeo, coreMat);
       outerGroup.add(corePoint);
 
-      // Soft ambient light
-      const ambientLight = new THREE.AmbientLight(0xF1F4EE, 0.5);
+      // Ambient light
+      const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.9);
       scene.add(ambientLight);
 
-      // Soft lime rim directional light
-      const dirLight = new THREE.DirectionalLight(0xB7F36B, 0.7);
+      // Soft directional light
+      const dirLight = new THREE.DirectionalLight(0x3F8210, 0.5);
       dirLight.position.set(3, 4, 3);
       scene.add(dirLight);
 
@@ -170,8 +169,6 @@ export const GeometricSculpture = () => {
       const animate = () => {
         animationFrameId = requestAnimationFrame(animate);
 
-        const delta = clock.getDelta();
-
         if (!prefersReducedMotion) {
           // Slow, continuous idle rotation
           outerGroup.rotation.y += 0.0022;
@@ -197,7 +194,6 @@ export const GeometricSculpture = () => {
       };
 
       if (prefersReducedMotion) {
-        // Render single static frame at pleasant isometric angle
         outerGroup.rotation.set(0.35, 0.55, 0);
         renderer.render(scene, camera);
       } else {
@@ -211,7 +207,6 @@ export const GeometricSculpture = () => {
         window.removeEventListener('mousemove', handleMouseMove);
         container.removeEventListener('mouseleave', handleMouseLeave);
 
-        // Dispose Three.js objects
         outerGeo.dispose();
         wireframeGeo.dispose();
         lineMaterial.dispose();
@@ -245,23 +240,23 @@ export const GeometricSculpture = () => {
         role="img"
       />
 
-      {/* Fallback SVG if WebGL is disabled or unsupported */}
+      {/* Fallback SVG if WebGL is disabled */}
       {!webglSupported && (
-        <svg viewBox="0 0 200 200" className="w-64 h-64 text-[#252C26] animate-[spin_40s_linear_infinite]">
+        <svg viewBox="0 0 200 200" className="w-64 h-64 text-[#A2ADA0] animate-[spin_40s_linear_infinite]">
           <polygon points="100,20 180,80 150,170 50,170 20,80" fill="none" stroke="currentColor" strokeWidth="1" />
-          <polygon points="100,50 160,95 140,155 60,155 40,95" fill="none" stroke="#39443A" strokeWidth="1" />
-          <circle cx="100" cy="20" r="3" fill="#B7F36B" />
-          <circle cx="180" cy="80" r="3" fill="#B7F36B" />
-          <circle cx="150" cy="170" r="3" fill="#B7F36B" />
-          <circle cx="50" cy="170" r="3" fill="#B7F36B" />
-          <circle cx="20" cy="80" r="3" fill="#B7F36B" />
+          <polygon points="100,50 160,95 140,155 60,155 40,95" fill="none" stroke="#6E8A5E" strokeWidth="1" />
+          <circle cx="100" cy="20" r="3.5" fill="#3F8210" />
+          <circle cx="180" cy="80" r="3.5" fill="#3F8210" />
+          <circle cx="150" cy="170" r="3.5" fill="#3F8210" />
+          <circle cx="50" cy="170" r="3.5" fill="#3F8210" />
+          <circle cx="20" cy="80" r="3.5" fill="#3F8210" />
         </svg>
       )}
 
       {/* Subtle depth vignette behind the 3D object */}
       <div 
-        className="absolute inset-8 rounded-full pointer-events-none -z-10 blur-3xl opacity-20"
-        style={{ background: 'radial-gradient(circle, #B7F36B 0%, transparent 70%)' }}
+        className="absolute inset-8 rounded-full pointer-events-none -z-10 blur-3xl opacity-35"
+        style={{ background: 'radial-gradient(circle, #D5EBC0 0%, transparent 70%)' }}
       />
     </div>
   );

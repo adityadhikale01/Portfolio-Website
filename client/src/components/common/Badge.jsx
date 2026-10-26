@@ -4,14 +4,14 @@ export const Badge = ({
   children,
   variant = 'default', // 'default' | 'lime' | 'muted' | 'outline'
   dot = false,
-  dotColor = 'bg-[#B7F36B]',
+  dotColor = 'bg-[#3F8210]',
   className = ''
 }) => {
   const variantStyles = {
-    default: 'bg-[#161B18] text-[#9BA49B] border border-[#252C26]',
-    lime: 'bg-[#B7F36B]/10 text-[#B7F36B] border border-[#B7F36B]/30',
-    muted: 'bg-[#111512] text-[#616D62] border border-[#252C26]/50',
-    outline: 'border border-[#252C26] text-[#9BA49B]'
+    default: 'bg-[#F2F4F0] text-[#5A655B] border border-[#E2E6DE]',
+    lime: 'bg-[#EBF5E1] text-[#3F8210] border border-[#CBE5B1]',
+    muted: 'bg-[#F7F8F6] text-[#7E8B7F] border border-[#E2E6DE]',
+    outline: 'border border-[#E2E6DE] text-[#5A655B] bg-white'
   };
 
   return (

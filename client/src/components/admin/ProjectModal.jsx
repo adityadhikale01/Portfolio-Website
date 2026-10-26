@@ -104,17 +104,17 @@ export const ProjectModal = ({ isOpen, onClose, onSave, project = null }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-[#111512] border border-[#252C26] rounded-xl w-full max-w-3xl my-8 overflow-hidden shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs overflow-y-auto">
+      <div className="bg-white border border-[#E2E6DE] rounded-xl w-full max-w-3xl my-8 overflow-hidden shadow-2xl">
         
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-[#252C26]">
-          <h2 className="text-lg font-bold text-[#F1F4EE] font-mono">
+        <div className="flex items-center justify-between p-5 border-b border-[#E2E6DE]">
+          <h2 className="text-lg font-bold text-[#121512] font-mono">
             {project ? '// Edit Project' : '// Create New Project'}
           </h2>
           <button
             onClick={onClose}
-            className="p-1.5 text-[#9BA49B] hover:text-[#F1F4EE] hover:bg-[#161B18] rounded"
+            className="p-1.5 text-[#5A655B] hover:text-[#121512] hover:bg-[#F2F4F0] rounded"
           >
             <X className="w-5 h-5" />
           </button>
@@ -122,7 +122,7 @@ export const ProjectModal = ({ isOpen, onClose, onSave, project = null }) => {
 
         {/* Error message */}
         {error && (
-          <div className="m-5 p-3 rounded bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-xs text-red-400">
+          <div className="m-5 p-3 rounded bg-red-50 border border-red-200 flex items-center gap-2 text-xs text-red-600">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -133,38 +133,38 @@ export const ProjectModal = ({ isOpen, onClose, onSave, project = null }) => {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-[#9BA49B] mb-1">Title *</label>
+              <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Title *</label>
               <input
                 type="text"
                 name="title"
                 value={formData.title}
                 onChange={handleChange}
                 required
-                className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+                className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-[#9BA49B] mb-1">Slug (auto if blank)</label>
+              <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Slug (auto if blank)</label>
               <input
                 type="text"
                 name="slug"
                 placeholder="e.g. devmetrics-analytics"
                 value={formData.slug}
                 onChange={handleChange}
-                className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+                className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-[#9BA49B] mb-1">Category *</label>
+              <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Category *</label>
               <select
                 name="category"
                 value={formData.category}
                 onChange={handleChange}
-                className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+                className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
               >
                 <option value="Web Development">Web Development</option>
                 <option value="Machine Learning">Machine Learning</option>
@@ -176,19 +176,19 @@ export const ProjectModal = ({ isOpen, onClose, onSave, project = null }) => {
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-[#9BA49B] mb-1">Display Order</label>
+              <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Display Order</label>
               <input
                 type="number"
                 name="order"
                 value={formData.order}
                 onChange={handleChange}
-                className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+                className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-[#9BA49B] mb-1">Tagline *</label>
+            <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Tagline *</label>
             <input
               type="text"
               name="tagline"
@@ -196,12 +196,12 @@ export const ProjectModal = ({ isOpen, onClose, onSave, project = null }) => {
               onChange={handleChange}
               placeholder="Short one-line description"
               required
-              className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+              className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-[#9BA49B] mb-1">Tech Stack (comma separated) *</label>
+            <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Tech Stack (comma separated) *</label>
             <input
               type="text"
               name="techStack"
@@ -209,103 +209,103 @@ export const ProjectModal = ({ isOpen, onClose, onSave, project = null }) => {
               onChange={handleChange}
               placeholder="React, Node.js, Express, MongoDB, Tailwind CSS"
               required
-              className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+              className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-[#9BA49B] mb-1">Image URL</label>
+            <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Image URL</label>
             <input
               type="url"
               name="imageUrl"
               value={formData.imageUrl}
               onChange={handleChange}
               placeholder="https://images.unsplash.com/..."
-              className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+              className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-[#9BA49B] mb-1">GitHub URL</label>
+              <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">GitHub URL</label>
               <input
                 type="url"
                 name="githubUrl"
                 value={formData.githubUrl}
                 onChange={handleChange}
                 placeholder="https://github.com/..."
-                className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+                className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-[#9BA49B] mb-1">Live Demo URL</label>
+              <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Live Demo URL</label>
               <input
                 type="url"
                 name="liveDemoUrl"
                 value={formData.liveDemoUrl}
                 onChange={handleChange}
                 placeholder="https://..."
-                className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+                className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-[#9BA49B] mb-1">Full Description *</label>
+            <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Full Description *</label>
             <textarea
               name="description"
               rows="3"
               value={formData.description}
               onChange={handleChange}
               required
-              className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+              className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-[#9BA49B] mb-1">Problem Solved *</label>
+            <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Problem Solved *</label>
             <textarea
               name="problemSolved"
               rows="2"
               value={formData.problemSolved}
               onChange={handleChange}
               required
-              className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+              className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-[#9BA49B] mb-1">Key Features (one per line)</label>
+            <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Key Features (one per line)</label>
             <textarea
               name="features"
               rows="3"
               value={formData.features}
               onChange={handleChange}
               placeholder="Feature 1&#10;Feature 2&#10;Feature 3"
-              className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+              className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-[#9BA49B] mb-1">Implementation & Architecture</label>
+            <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Implementation & Architecture</label>
             <textarea
               name="architecture"
               rows="2"
               value={formData.architecture}
               onChange={handleChange}
-              className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+              className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-[#9BA49B] mb-1">Challenges & Lessons Learned</label>
+            <label className="block text-xs font-mono text-[#5A655B] mb-1 font-medium">Challenges & Lessons Learned</label>
             <textarea
               name="challenges"
               rows="2"
               value={formData.challenges}
               onChange={handleChange}
-              className="w-full px-3 py-2 bg-[#0B0D0C] border border-[#252C26] rounded text-sm text-[#F1F4EE] focus:border-[#B7F36B] focus:outline-none"
+              className="w-full px-3 py-2 bg-[#FBFBF9] border border-[#E2E6DE] rounded text-xs font-mono text-[#121512] focus:border-[#3F8210] focus:outline-none"
             />
           </div>
 
@@ -316,15 +316,15 @@ export const ProjectModal = ({ isOpen, onClose, onSave, project = null }) => {
               name="isFeatured"
               checked={formData.isFeatured}
               onChange={handleChange}
-              className="rounded bg-[#0B0D0C] border-[#252C26] text-[#B7F36B] focus:ring-[#B7F36B]"
+              className="rounded border-[#E2E6DE] text-[#3F8210] focus:ring-[#3F8210]"
             />
-            <label htmlFor="isFeatured" className="text-xs font-mono text-[#F1F4EE]">
+            <label htmlFor="isFeatured" className="text-xs font-mono text-[#121512]">
               Feature this project on the Home Page
             </label>
           </div>
 
           {/* Modal Actions */}
-          <div className="pt-4 border-t border-[#252C26] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#E2E6DE] flex items-center justify-end gap-3">
             <Button variant="ghost" size="sm" onClick={onClose} disabled={loading}>
               Cancel
             </Button>

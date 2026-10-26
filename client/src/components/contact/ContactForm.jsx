@@ -85,7 +85,7 @@ export const ContactForm = () => {
           particleCount: 40,
           spread: 55,
           origin: { y: 0.7 },
-          colors: ['#B7F36B', '#F1F4EE', '#9BA49B']
+          colors: ['#3F8210', '#121512', '#7E8B7F']
         });
 
         // Reset form
@@ -111,25 +111,25 @@ export const ContactForm = () => {
   };
 
   return (
-    <div className="bg-[#111512] border border-[#252C26] rounded-xl p-6 sm:p-8">
+    <div className="bg-white border border-[#E2E6DE] rounded-xl p-6 sm:p-8 shadow-sm">
       
       {/* Feedback alerts */}
       {status.type === 'success' && (
-        <div className="mb-6 p-4 rounded bg-[#B7F36B]/10 border border-[#B7F36B]/30 flex items-start gap-3 text-xs">
-          <CheckCircle2 className="w-4 h-4 text-[#B7F36B] shrink-0 mt-0.5" />
+        <div className="mb-6 p-4 rounded bg-[#EBF5E1] border border-[#CBE5B1] flex items-start gap-3 text-xs">
+          <CheckCircle2 className="w-4 h-4 text-[#3F8210] shrink-0 mt-0.5" />
           <div>
-            <p className="font-mono font-semibold text-[#B7F36B]">Transmission Confirmed</p>
-            <p className="text-[#9BA49B] mt-0.5">{status.message}</p>
+            <p className="font-mono font-semibold text-[#3F8210]">Transmission Confirmed</p>
+            <p className="text-[#5A655B] mt-0.5">{status.message}</p>
           </div>
         </div>
       )}
 
       {status.type === 'error' && (
-        <div className="mb-6 p-4 rounded bg-red-500/10 border border-red-500/30 flex items-start gap-3 text-xs">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+        <div className="mb-6 p-4 rounded bg-red-50 border border-red-200 flex items-start gap-3 text-xs">
+          <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
           <div>
-            <p className="font-mono font-semibold text-red-400">Transmission Error</p>
-            <p className="text-red-200 mt-0.5">{status.message}</p>
+            <p className="font-mono font-semibold text-red-600">Transmission Error</p>
+            <p className="text-red-700 mt-0.5">{status.message}</p>
           </div>
         </div>
       )}
@@ -153,8 +153,8 @@ export const ContactForm = () => {
         {/* Row 1: Name and Email */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="contact-name" className="block text-xs font-mono text-[#9BA49B] mb-1.5">
-              Name <span className="text-[#B7F36B]">*</span>
+            <label htmlFor="contact-name" className="block text-xs font-mono text-[#5A655B] mb-1.5 font-medium">
+              Name <span className="text-[#3F8210]">*</span>
             </label>
             <input
               id="contact-name"
@@ -164,20 +164,20 @@ export const ContactForm = () => {
               value={formData.name}
               onChange={handleChange}
               disabled={loading}
-              className={`w-full px-3 py-2 rounded bg-[#0B0D0C] border text-xs font-mono text-[#F1F4EE] placeholder-[#616D62] focus:outline-none transition-colors ${
+              className={`w-full px-3 py-2 rounded bg-[#FBFBF9] border text-xs font-mono text-[#121512] placeholder-[#7E8B7F] focus:outline-none transition-colors ${
                 errors.name
                   ? 'border-red-500 focus:border-red-500'
-                  : 'border-[#252C26] focus:border-[#B7F36B]'
+                  : 'border-[#E2E6DE] focus:border-[#3F8210]'
               }`}
             />
             {errors.name && (
-              <p className="mt-1 text-[11px] font-mono text-red-400">{errors.name}</p>
+              <p className="mt-1 text-[11px] font-mono text-red-500">{errors.name}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="contact-email" className="block text-xs font-mono text-[#9BA49B] mb-1.5">
-              Email <span className="text-[#B7F36B]">*</span>
+            <label htmlFor="contact-email" className="block text-xs font-mono text-[#5A655B] mb-1.5 font-medium">
+              Email <span className="text-[#3F8210]">*</span>
             </label>
             <input
               id="contact-email"
@@ -187,22 +187,22 @@ export const ContactForm = () => {
               value={formData.email}
               onChange={handleChange}
               disabled={loading}
-              className={`w-full px-3 py-2 rounded bg-[#0B0D0C] border text-xs font-mono text-[#F1F4EE] placeholder-[#616D62] focus:outline-none transition-colors ${
+              className={`w-full px-3 py-2 rounded bg-[#FBFBF9] border text-xs font-mono text-[#121512] placeholder-[#7E8B7F] focus:outline-none transition-colors ${
                 errors.email
                   ? 'border-red-500 focus:border-red-500'
-                  : 'border-[#252C26] focus:border-[#B7F36B]'
+                  : 'border-[#E2E6DE] focus:border-[#3F8210]'
               }`}
             />
             {errors.email && (
-              <p className="mt-1 text-[11px] font-mono text-red-400">{errors.email}</p>
+              <p className="mt-1 text-[11px] font-mono text-red-500">{errors.email}</p>
             )}
           </div>
         </div>
 
         {/* Subject */}
         <div>
-          <label htmlFor="contact-subject" className="block text-xs font-mono text-[#9BA49B] mb-1.5">
-            Subject <span className="text-[#B7F36B]">*</span>
+          <label htmlFor="contact-subject" className="block text-xs font-mono text-[#5A655B] mb-1.5 font-medium">
+            Subject <span className="text-[#3F8210]">*</span>
           </label>
           <input
             id="contact-subject"
@@ -212,21 +212,21 @@ export const ContactForm = () => {
             value={formData.subject}
             onChange={handleChange}
             disabled={loading}
-            className={`w-full px-3 py-2 rounded bg-[#0B0D0C] border text-xs font-mono text-[#F1F4EE] placeholder-[#616D62] focus:outline-none transition-colors ${
+            className={`w-full px-3 py-2 rounded bg-[#FBFBF9] border text-xs font-mono text-[#121512] placeholder-[#7E8B7F] focus:outline-none transition-colors ${
               errors.subject
                 ? 'border-red-500 focus:border-red-500'
-                : 'border-[#252C26] focus:border-[#B7F36B]'
+                : 'border-[#E2E6DE] focus:border-[#3F8210]'
             }`}
           />
           {errors.subject && (
-            <p className="mt-1 text-[11px] font-mono text-red-400">{errors.subject}</p>
+            <p className="mt-1 text-[11px] font-mono text-red-500">{errors.subject}</p>
           )}
         </div>
 
         {/* Message */}
         <div>
-          <label htmlFor="contact-message" className="block text-xs font-mono text-[#9BA49B] mb-1.5">
-            Message <span className="text-[#B7F36B]">*</span>
+          <label htmlFor="contact-message" className="block text-xs font-mono text-[#5A655B] mb-1.5 font-medium">
+            Message <span className="text-[#3F8210]">*</span>
           </label>
           <textarea
             id="contact-message"
@@ -236,17 +236,17 @@ export const ContactForm = () => {
             value={formData.message}
             onChange={handleChange}
             disabled={loading}
-            className={`w-full px-3 py-2 rounded bg-[#0B0D0C] border text-xs font-mono text-[#F1F4EE] placeholder-[#616D62] focus:outline-none transition-colors resize-y ${
+            className={`w-full px-3 py-2 rounded bg-[#FBFBF9] border text-xs font-mono text-[#121512] placeholder-[#7E8B7F] focus:outline-none transition-colors resize-y ${
               errors.message
                 ? 'border-red-500 focus:border-red-500'
-                : 'border-[#252C26] focus:border-[#B7F36B]'
+                : 'border-[#E2E6DE] focus:border-[#3F8210]'
             }`}
           />
           <div className="flex justify-between items-center mt-1">
             {errors.message ? (
-              <p className="text-[11px] font-mono text-red-400">{errors.message}</p>
+              <p className="text-[11px] font-mono text-red-500">{errors.message}</p>
             ) : <span />}
-            <span className="text-[10px] font-mono text-[#616D62]">
+            <span className="text-[10px] font-mono text-[#7E8B7F]">
               {formData.message.length} / 5000 chars
             </span>
           </div>

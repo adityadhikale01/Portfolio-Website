@@ -22,7 +22,7 @@ export function App() {
   const location = useLocation();
 
   return (
-    <div className="relative min-h-screen bg-[#0B0D0C] text-[#F1F4EE] flex flex-col font-sans selection:bg-[#B7F36B] selection:text-[#0B0D0C]">
+    <div className="relative min-h-screen bg-[#FBFBF9] text-[#121512] flex flex-col font-sans selection:bg-[#EBF5E1] selection:text-[#3F8210]">
       {/* Background Ambience */}
       <AmbientBackground />
 

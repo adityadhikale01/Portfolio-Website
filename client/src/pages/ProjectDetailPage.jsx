@@ -42,9 +42,9 @@ export const ProjectDetailPage = () => {
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 animate-pulse space-y-6">
-        <div className="h-4 w-28 bg-[#161B18] rounded" />
-        <div className="h-10 w-2/3 bg-[#161B18] rounded" />
-        <div className="w-full aspect-[16/9] bg-[#161B18] rounded-xl" />
+        <div className="h-4 w-28 bg-[#F2F4F0] rounded" />
+        <div className="h-10 w-2/3 bg-[#F2F4F0] rounded" />
+        <div className="w-full aspect-[16/9] bg-[#F2F4F0] rounded-xl" />
       </div>
     );
   }
@@ -52,9 +52,9 @@ export const ProjectDetailPage = () => {
   if (error || !project) {
     return (
       <div className="max-w-xl mx-auto px-4 py-24 text-center space-y-5">
-        <FolderGit2 className="w-8 h-8 text-[#616D62] mx-auto" />
-        <h1 className="text-2xl font-bold text-[#F1F4EE]">Project Not Found</h1>
-        <p className="text-xs font-mono text-[#9BA49B]">
+        <FolderGit2 className="w-8 h-8 text-[#7E8B7F] mx-auto" />
+        <h1 className="text-2xl font-bold text-[#121512]">Project Not Found</h1>
+        <p className="text-xs font-mono text-[#5A655B]">
           No repository codebase matching slug "{slug}" was found in the database.
         </p>
         <div className="pt-2">
@@ -73,7 +73,7 @@ export const ProjectDetailPage = () => {
       <div>
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-[#9BA49B] hover:text-[#B7F36B] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-mono text-[#5A655B] hover:text-[#3F8210] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>All projects</span>
@@ -83,21 +83,21 @@ export const ProjectDetailPage = () => {
       {/* Header Info */}
       <div className="space-y-4">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-[#B7F36B] tracking-wider uppercase">
+          <span className="font-mono text-xs text-[#3F8210] tracking-wider uppercase font-medium">
             // {project.category}
           </span>
           {project.isFeatured && (
-            <span className="text-[10px] font-mono text-[#F1F4EE] bg-[#111512] px-2 py-0.5 rounded border border-[#252C26]">
+            <span className="text-[10px] font-mono text-[#3F8210] bg-[#EBF5E1] px-2 py-0.5 rounded border border-[#CBE5B1] font-semibold">
               Featured Case Study
             </span>
           )}
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#F1F4EE] leading-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#121512] leading-tight">
           {project.title}
         </h1>
 
-        <p className="text-base sm:text-lg text-[#9BA49B] leading-relaxed">
+        <p className="text-base sm:text-lg text-[#5A655B] leading-relaxed">
           {project.tagline}
         </p>
 
@@ -118,7 +118,7 @@ export const ProjectDetailPage = () => {
 
       {/* Image Banner */}
       {project.imageUrl && (
-        <div className="rounded-xl overflow-hidden border border-[#252C26] bg-[#111512] aspect-[16/9] shadow-2xl">
+        <div className="rounded-xl overflow-hidden border border-[#E2E6DE] bg-white aspect-[16/9] shadow-md">
           <img
             src={project.imageUrl}
             alt={project.title}
@@ -128,15 +128,15 @@ export const ProjectDetailPage = () => {
       )}
 
       {/* Tech Stack Chips */}
-      <div className="border-t border-b border-[#252C26] py-5">
-        <span className="font-mono text-xs text-[#616D62] uppercase tracking-wider block mb-2.5">
+      <div className="border-t border-b border-[#E2E6DE] py-5">
+        <span className="font-mono text-xs text-[#7E8B7F] uppercase tracking-wider block mb-2.5 font-medium">
           TECHNOLOGY STACK
         </span>
         <div className="flex flex-wrap gap-2">
           {project.techStack.map((tech, idx) => (
             <span
               key={idx}
-              className="px-3 py-1 rounded bg-[#111512] border border-[#252C26] text-xs font-mono text-[#F1F4EE]"
+              className="px-3 py-1 rounded bg-[#F2F4F0] border border-[#E2E6DE] text-xs font-mono text-[#121512]"
             >
               {tech}
             </span>
@@ -149,20 +149,20 @@ export const ProjectDetailPage = () => {
         
         {/* Problem Solved */}
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-[#F1F4EE] flex items-center gap-2">
-            <span className="text-[#B7F36B] font-mono text-sm">01.</span> The Problem
+          <h2 className="text-lg font-bold text-[#121512] flex items-center gap-2">
+            <span className="text-[#3F8210] font-mono text-sm">01.</span> The Problem
           </h2>
-          <p className="text-sm text-[#9BA49B] leading-relaxed">
+          <p className="text-sm text-[#5A655B] leading-relaxed">
             {project.problemSolved}
           </p>
         </section>
 
         {/* System Overview */}
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-[#F1F4EE] flex items-center gap-2">
-            <span className="text-[#B7F36B] font-mono text-sm">02.</span> System Description
+          <h2 className="text-lg font-bold text-[#121512] flex items-center gap-2">
+            <span className="text-[#3F8210] font-mono text-sm">02.</span> System Description
           </h2>
-          <p className="text-sm text-[#9BA49B] leading-relaxed">
+          <p className="text-sm text-[#5A655B] leading-relaxed">
             {project.description}
           </p>
         </section>
@@ -170,13 +170,13 @@ export const ProjectDetailPage = () => {
         {/* Core Features */}
         {project.features && project.features.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#F1F4EE] flex items-center gap-2">
-              <span className="text-[#B7F36B] font-mono text-sm">03.</span> Key Capabilities
+            <h2 className="text-lg font-bold text-[#121512] flex items-center gap-2">
+              <span className="text-[#3F8210] font-mono text-sm">03.</span> Key Capabilities
             </h2>
             <ul className="space-y-2">
               {project.features.map((feature, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-sm text-[#9BA49B]">
-                  <CheckCircle2 className="w-4 h-4 text-[#B7F36B] shrink-0 mt-0.5" />
+                <li key={idx} className="flex items-start gap-2.5 text-sm text-[#5A655B]">
+                  <CheckCircle2 className="w-4 h-4 text-[#3F8210] shrink-0 mt-0.5" />
                   <span>{feature}</span>
                 </li>
               ))}
@@ -187,10 +187,10 @@ export const ProjectDetailPage = () => {
         {/* Architecture & Implementation */}
         {project.architecture && (
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#F1F4EE] flex items-center gap-2">
-              <span className="text-[#B7F36B] font-mono text-sm">04.</span> Architecture & Implementation
+            <h2 className="text-lg font-bold text-[#121512] flex items-center gap-2">
+              <span className="text-[#3F8210] font-mono text-sm">04.</span> Architecture & Implementation
             </h2>
-            <p className="text-sm text-[#9BA49B] leading-relaxed">
+            <p className="text-sm text-[#5A655B] leading-relaxed">
               {project.architecture}
             </p>
           </section>
@@ -199,10 +199,10 @@ export const ProjectDetailPage = () => {
         {/* Challenges & Lessons */}
         {project.challenges && (
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#F1F4EE] flex items-center gap-2">
-              <span className="text-[#B7F36B] font-mono text-sm">05.</span> Engineering Challenges & Learnings
+            <h2 className="text-lg font-bold text-[#121512] flex items-center gap-2">
+              <span className="text-[#3F8210] font-mono text-sm">05.</span> Engineering Challenges & Learnings
             </h2>
-            <p className="text-sm text-[#9BA49B] leading-relaxed">
+            <p className="text-sm text-[#5A655B] leading-relaxed">
               {project.challenges}
             </p>
           </section>
@@ -211,7 +211,7 @@ export const ProjectDetailPage = () => {
       </div>
 
       {/* Footer Navigation */}
-      <div className="pt-8 border-t border-[#252C26] flex items-center justify-between">
+      <div className="pt-8 border-t border-[#E2E6DE] flex items-center justify-between">
         <Button to="/projects" variant="outline" size="sm" icon={ArrowLeft}>
           Back to Projects
         </Button>

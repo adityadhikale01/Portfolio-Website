@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import TerminalHero from '../components/hero/TerminalHero';
 import ProjectCard from '../components/projects/ProjectCard';
 import SkillCategoryCard from '../components/skills/SkillCategoryCard';
@@ -38,54 +38,76 @@ export const HomePage = () => {
       {/* 1. Signature Cinematic Hero with Interactive 3D */}
       <TerminalHero />
 
-      {/* 2. Editorial About Briefing */}
+      {/* 2. Editorial About Briefing (Point-Wise & Personal Touch) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="border-t border-[#252C26] pt-12 md:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline">
-          <div className="lg:col-span-4">
-            <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block">
-              // 01. INTRODUCTION
+        <div className="border-t border-[#E2E6DE] pt-12 md:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5 space-y-3">
+            <span className="font-mono text-xs text-[#3F8210] uppercase tracking-wider block font-medium">
+              // 01. CORE FOCUS
             </span>
-            <h2 className="text-2xl font-bold text-[#F1F4EE] mt-2">
-              Engineering with clarity and systems discipline.
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#121512] leading-snug">
+              Engineering with clarity, structure, and intent.
             </h2>
-          </div>
-
-          <div className="lg:col-span-8 space-y-5 text-sm sm:text-base text-[#9BA49B] leading-relaxed">
-            <p>
-              I build web applications and distributed software architectures that balance engineering rigor with minimal, human-centered interfaces. My focus spans performant React SPAs, robust Node.js/Express backends, and applied machine learning models.
-            </p>
-            <p>
-              Rather than assembling generic templates, I take pride in understanding what happens across the full stack — from network requests and database indexes to browser paint cycles and smooth 3D interactions.
+            <p className="text-xs sm:text-sm text-[#5A655B] leading-relaxed">
+              A quick point-wise summary of who I am, what I build, and how I approach full-stack software development.
             </p>
 
             <div className="pt-2">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#F1F4EE] hover:text-[#B7F36B] transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#121512] hover:text-[#3F8210] transition-colors"
               >
-                <span>Read Background & Education</span>
+                <span>Read Full Profile & Timeline</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
+            </div>
+          </div>
+
+          {/* Point-wise Quick Cards */}
+          <div className="lg:col-span-7 bg-white border border-[#E2E6DE] rounded-xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div className="font-mono text-xs text-[#7E8B7F] uppercase tracking-wider mb-2">
+              Capabilities At A Glance
+            </div>
+
+            <div className="space-y-3">
+              {profileConfig.aboutPoints.slice(0, 4).map((item, idx) => (
+                <div key={idx} className="flex items-start gap-3">
+                  <span className="font-mono text-xs text-[#3F8210] font-bold mt-0.5 shrink-0">
+                    0{idx + 1}.
+                  </span>
+                  <div className="text-xs sm:text-sm leading-relaxed">
+                    <span className="font-semibold text-[#121512] font-mono mr-1.5">
+                      {item.label}:
+                    </span>
+                    <span className="text-[#5A655B]">{item.point}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-3 border-t border-[#E2E6DE] flex items-center justify-between text-xs font-mono text-[#7E8B7F]">
+              <span>STATUS: {profileConfig.availability.statusText}</span>
+              <span className="text-[#3F8210]">● AVAILABLE</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Featured Projects Showcase (Editorial Asymmetric Layout) */}
+      {/* 3. Featured Projects Showcase */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 border-b border-[#252C26] pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 border-b border-[#E2E6DE] pb-5">
           <div>
-            <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block mb-1">
+            <span className="font-mono text-xs text-[#3F8210] uppercase tracking-wider block mb-1 font-medium">
               // 02. SELECTED WORK
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#F1F4EE]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#121512]">
               Featured Engineering Projects
             </h2>
           </div>
 
           <Link
             to="/projects"
-            className="text-xs font-mono text-[#9BA49B] hover:text-[#B7F36B] transition-colors inline-flex items-center gap-1.5"
+            className="text-xs font-mono text-[#5A655B] hover:text-[#3F8210] transition-colors inline-flex items-center gap-1.5"
           >
             <span>All Projects</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -94,10 +116,10 @@ export const HomePage = () => {
 
         {loadingProjects ? (
           <div className="space-y-6 animate-pulse">
-            <div className="h-96 bg-[#111512] rounded-xl border border-[#252C26]" />
+            <div className="h-96 bg-white rounded-xl border border-[#E2E6DE]" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="h-64 bg-[#111512] rounded-xl border border-[#252C26]" />
-              <div className="h-64 bg-[#111512] rounded-xl border border-[#252C26]" />
+              <div className="h-64 bg-white rounded-xl border border-[#E2E6DE]" />
+              <div className="h-64 bg-white rounded-xl border border-[#E2E6DE]" />
             </div>
           </div>
         ) : featuredProjects.length > 0 ? (
@@ -115,27 +137,27 @@ export const HomePage = () => {
             )}
           </div>
         ) : (
-          <div className="bg-[#111512] border border-[#252C26] rounded-xl p-12 text-center text-xs font-mono text-[#9BA49B]">
+          <div className="bg-white border border-[#E2E6DE] rounded-xl p-12 text-center text-xs font-mono text-[#5A655B]">
             No featured projects listed.
           </div>
         )}
       </section>
 
-      {/* 4. Skills Section */}
+      {/* 4. Skills Section with Real Logos */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 border-b border-[#252C26] pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 border-b border-[#E2E6DE] pb-5">
           <div>
-            <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider block mb-1">
+            <span className="font-mono text-xs text-[#3F8210] uppercase tracking-wider block mb-1 font-medium">
               // 03. CAPABILITIES
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#F1F4EE]">
-              Technical Skills & Tooling
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#121512]">
+              Technical Skills & Tech Stack
             </h2>
           </div>
 
           <Link
             to="/skills"
-            className="text-xs font-mono text-[#9BA49B] hover:text-[#B7F36B] transition-colors inline-flex items-center gap-1.5"
+            className="text-xs font-mono text-[#5A655B] hover:text-[#3F8210] transition-colors inline-flex items-center gap-1.5"
           >
             <span>Full Overview</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -149,19 +171,19 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* 5. Quiet, Confident Closing CTA */}
+      {/* 5. Quiet Closing CTA */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-        <div className="border border-[#252C26] bg-[#111512] rounded-2xl p-8 sm:p-14 relative overflow-hidden">
+        <div className="border border-[#E2E6DE] bg-white rounded-2xl p-8 sm:p-14 relative overflow-hidden shadow-sm">
           <div className="max-w-2xl space-y-4">
-            <span className="font-mono text-xs text-[#B7F36B] uppercase tracking-wider">
+            <span className="font-mono text-xs text-[#3F8210] uppercase tracking-wider font-medium">
               // 04. GET IN TOUCH
             </span>
 
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#F1F4EE] leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#121512] leading-tight">
               Have a project or open role in mind? Let’s connect.
             </h2>
 
-            <p className="text-sm sm:text-base text-[#9BA49B] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#5A655B] leading-relaxed">
               I am open to software engineering opportunities, collaborative research, and interesting technical challenges.
             </p>
 

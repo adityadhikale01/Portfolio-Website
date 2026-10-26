@@ -8,7 +8,6 @@ export const profileConfig = {
   monogram: "AR",
   roleTitle: "Full-Stack Developer",
   shortBio: "Building digital experiences with code and curiosity.",
-  extendedBio: "I am an intermediate-level developer passionate about crafting robust full-stack applications, distributed backend services, and interactive user interfaces. With an emphasis on clean architecture, performance, and cyber-minimalist design, I bridge complex logic with intuitive web experiences.",
   
   // Status indicator
   availability: {
@@ -17,14 +16,85 @@ export const profileConfig = {
     location: "Bengaluru, India / Remote"
   },
 
-  // Terminal Hero Boot Sequence Content
+  // Point-Wise Core Profile & Expertise (Personal Touch)
+  aboutPoints: [
+    {
+      label: "Engineering Mindset",
+      point: "I write clean, modular code with a strong emphasis on maintainability, type safety, and predictable state flow."
+    },
+    {
+      label: "Full-Stack Breadth",
+      point: "Hands-on experience delivering end-to-end applications from database schemas and Express REST APIs to accessible React frontends."
+    },
+    {
+      label: "Systems & Algorithms",
+      point: "Solid foundation in C/C++, operating systems, and algorithmic problem-solving developed through competitive coding and coursework."
+    },
+    {
+      label: "Applied Machine Learning",
+      point: "Practical background implementing PyTorch neural networks for medical imaging segmentation and integrating AI microservices with web clients."
+    },
+    {
+      label: "Code Craft & Tooling",
+      point: "Obsessive about developer experience, automated testing suites, automated CI/CD checks, and zero-compromise performance."
+    }
+  ],
+
+  // Specific Expertise Pillars (Structured Showcase)
+  expertisePillars: [
+    {
+      title: "Full-Stack Web Architecture",
+      skills: ["React", "Node.js", "Express", "REST APIs", "Vite", "Tailwind CSS"],
+      highlights: [
+        "Architecting decoupled, production-ready client/server applications",
+        "Implementing secure authentication (JWT, bcrypt) and input sanitization",
+        "Designing responsive layouts with fluid typography and accessible UX"
+      ]
+    },
+    {
+      title: "Database Modeling & Backend Resilience",
+      skills: ["MongoDB", "Mongoose", "SQL", "Indexing", "Rate Limiting"],
+      highlights: [
+        "Schema design with strict validation rules and referential integrity",
+        "Building resilient APIs with automated fallback stores and graceful error handling",
+        "Query optimization and indexing for predictable sub-100ms response times"
+      ]
+    },
+    {
+      title: "Machine Learning & Scientific Computing",
+      skills: ["Python", "PyTorch", "NumPy", "OpenCV", "Classification"],
+      highlights: [
+        "Developing convolutional architectures (U-Net, ResNet) for semantic segmentation",
+        "Data augmentation, loss function tuning (Dice + Focal loss), and model evaluation",
+        "Serving inference pipelines via lightweight microservices"
+      ]
+    },
+    {
+      title: "Systems Programming & Engineering Standards",
+      skills: ["C", "C++", "Git", "Docker", "Linux / Bash", "Jest"],
+      highlights: [
+        "Memory management, pointer manipulation, and cache-conscious data structures",
+        "Rigorous Git branching, pull request reviews, and semantic commit history",
+        "Containerizing applications with Docker for reproducible development"
+      ]
+    }
+  ],
+
+  // Personal Engineering Philosophy (Direct, punchy points)
+  personalPhilosophy: [
+    "Code is read 10x more often than written; I optimize for readability and architectural clarity.",
+    "Fail gracefully: Every system boundary must have strict input validation, timeouts, and fallback resilience.",
+    "Performance is a feature: Zero-layout-shift UIs, optimized bundle chunks, and lean dependencies.",
+    "Never stop investigating what happens beneath the abstraction layer."
+  ],
+
+  // Terminal Hero Content
   terminal: {
     command1: "$ whoami",
-    output1: "Developer | Problem Solver | ML Enthusiast",
-    command2: "$ loading portfolio...",
-    statusReady: "$ status: ready",
-    headline: "Building digital experiences with code and curiosity.",
-    tagline: "Exploring full-stack systems, machine learning pipelines, and performant web architecture."
+    output1: "Developer · Problem Solver · ML Enthusiast",
+    command2: "$ status",
+    statusReady: "Building useful things with code.",
+    headline: "Building digital experiences with code and curiosity."
   },
 
   // Social & Professional Links
@@ -35,32 +105,31 @@ export const profileConfig = {
     twitter: "https://twitter.com"
   },
 
-  // Education Timeline
+  // Education Timeline (Point-wise format)
   education: [
     {
       institution: "State University of Technology",
       degree: "Bachelor of Technology in Computer Science & Engineering",
       period: "2021 — 2025",
-      description: "Focused on core computing fundamentals including Data Structures & Algorithms, Operating Systems, Database Management Systems, Computer Networks, and Machine Learning.",
-      highlights: [
-        "Core Coursework: Distributed Systems, Web Architectures, Database Internals",
-        "Elected Technical Lead for Department Open Source Club",
-        "Conducted student peer-workshops on Git workflows and REST API design"
+      points: [
+        "Core computing foundation: Data Structures, Operating Systems, DBMS, Networks, and Machine Learning",
+        "Elected Technical Lead for the Department Open Source Club",
+        "Conducted student peer workshops on Git workflows, REST API design, and web architecture",
+        "Completed senior capstone on neural network MRI lesion detection"
       ]
     }
   ],
 
-  // Experience & Project Work History
+  // Experience & Project Work History (Point-wise format)
   experience: [
     {
       role: "Software Engineering Intern",
       organization: "NovaTech Solutions",
-      type: "Internship", // Clearly indicates formal work vs project
+      type: "Internship",
       period: "Jun 2024 — Aug 2024",
       location: "Hybrid",
-      description: "Contributed to internal developer tooling and frontend components for cloud deployment monitoring.",
-      achievements: [
-        "Built reusable React dashboard components reducing dashboard page load times by 20%",
+      points: [
+        "Engineered reusable React dashboard components reducing page load duration by 20%",
         "Integrated Express REST endpoints with automated unit and integration tests using Jest",
         "Collaborated in bi-weekly agile sprints with cross-functional engineers and product designers"
       ]
@@ -71,11 +140,10 @@ export const profileConfig = {
       type: "Academic Research",
       period: "Jan 2024 — May 2024",
       location: "On-campus",
-      description: "Assisted faculty research on medical image semantic segmentation using PyTorch deep neural networks.",
-      achievements: [
-        "Curated and preprocessed multi-class MRI scan datasets for segmentation benchmarks",
-        "Implemented training pipelines comparing U-Net and ResNet backbone architectures",
-        "Documented experimental findings and model loss curves for faculty review"
+      points: [
+        "Curated and preprocessed multi-class MRI scan sequences for deep segmentation benchmarks",
+        "Implemented training loops comparing U-Net and ResNet backbone architectures in PyTorch",
+        "Documented experimental validation curves and Grad-CAM explainability heatmaps for faculty review"
       ]
     },
     {
@@ -84,41 +152,12 @@ export const profileConfig = {
       type: "Personal / Open Source",
       period: "2023 — Present",
       location: "Remote",
-      description: "Actively maintaining developer utilities, algorithm visualizers, and contributing bug fixes to open source libraries.",
-      achievements: [
-        "Authored interactive algorithm visualization tools used by student developers",
-        "Contributed bug fixes and documentation improvements to modern JavaScript tooling"
+      points: [
+        "Authored interactive algorithm visualization tools used by 500+ student developers",
+        "Contributed bug fixes, type definitions, and documentation improvements to modern JavaScript tooling"
       ]
     }
-  ],
-
-  // Technical Interests & Focus Areas
-  technicalInterests: [
-    {
-      title: "Distributed Systems & Scalability",
-      description: "Exploring consensus algorithms, fault-tolerant replication, event-driven architectures, and cache coherence strategies."
-    },
-    {
-      title: "Full-Stack Web Engineering",
-      description: "Designing end-to-end web applications with modular component design, type-safe API contracts, and high accessibility standards."
-    },
-    {
-      title: "Machine Learning Engineering",
-      description: "Investigating deep learning model deployment, inference optimization, vector search, and integrating AI microservices with web clients."
-    },
-    {
-      title: "Developer Experience & Tooling",
-      description: "Creating CLI tools, clean automated CI/CD pipelines, and intuitive interfaces that reduce friction in software engineering workflows."
-    }
-  ],
-
-  // Career Goals
-  careerGoals: {
-    summary: "As an intermediate-level developer, my objective is to join a forward-thinking engineering team where I can contribute to mission-critical distributed systems, build impactful web experiences, and continually sharpen my software architecture and systems engineering expertise.",
-    milestones: [
-      "Master production deployment architectures using Kubernetes and Infrastructure as Code",
-      "Deepen expertise in high-throughput event streaming systems (Kafka / RabbitMQ)",
-      "Contribute continuously to tier-one open source repositories"
-    ]
-  }
+  ]
 };
+
+export default profileConfig;

@@ -50,7 +50,7 @@ export const ProjectsPage = () => {
       />
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-4 border-b border-[#252C26]">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E6DE]">
         
         {/* Category Pills */}
         <div className="flex flex-wrap items-center gap-2">
@@ -61,8 +61,8 @@ export const ProjectsPage = () => {
               type="button"
               className={`px-3 py-1 rounded text-xs font-mono transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-[#161B18] text-[#B7F36B] border border-[#B7F36B]/40 font-medium'
-                  : 'text-[#9BA49B] hover:text-[#F1F4EE] hover:bg-[#111512] border border-transparent'
+                  ? 'bg-[#EBF5E1] text-[#3F8210] border border-[#CBE5B1] font-semibold'
+                  : 'text-[#5A655B] hover:text-[#121512] hover:bg-white border border-transparent'
               }`}
             >
               {cat}
@@ -72,13 +72,13 @@ export const ProjectsPage = () => {
 
         {/* Minimal Search Input */}
         <div className="relative min-w-[220px] max-w-xs">
-          <Search className="w-3.5 h-3.5 text-[#616D62] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-3.5 h-3.5 text-[#7E8B7F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="Search projects or stack..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-3 py-1.5 rounded bg-[#111512] border border-[#252C26] text-xs font-mono text-[#F1F4EE] placeholder-[#616D62] focus:outline-none focus:border-[#B7F36B] transition-colors"
+            className="w-full pl-8 pr-3 py-1.5 rounded bg-white border border-[#E2E6DE] text-xs font-mono text-[#121512] placeholder-[#7E8B7F] focus:outline-none focus:border-[#3F8210] transition-colors shadow-xs"
           />
         </div>
 
@@ -87,28 +87,28 @@ export const ProjectsPage = () => {
       {/* Content */}
       {loading ? (
         <div className="space-y-6 animate-pulse">
-          <div className="h-96 bg-[#111512] rounded-xl border border-[#252C26]" />
+          <div className="h-96 bg-white rounded-xl border border-[#E2E6DE]" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="h-64 bg-[#111512] rounded-xl border border-[#252C26]" />
-            <div className="h-64 bg-[#111512] rounded-xl border border-[#252C26]" />
+            <div className="h-64 bg-white rounded-xl border border-[#E2E6DE]" />
+            <div className="h-64 bg-white rounded-xl border border-[#E2E6DE]" />
           </div>
         </div>
       ) : error ? (
-        <div className="bg-[#111512] border border-red-500/30 rounded-xl p-8 text-center max-w-md mx-auto space-y-4">
-          <AlertCircle className="w-7 h-7 text-red-400 mx-auto" />
+        <div className="bg-white border border-red-200 rounded-xl p-8 text-center max-w-md mx-auto space-y-4 shadow-sm">
+          <AlertCircle className="w-7 h-7 text-red-500 mx-auto" />
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#F1F4EE]">Failed to Load Projects</h3>
-            <p className="text-xs text-[#9BA49B]">{error}</p>
+            <h3 className="text-base font-bold text-[#121512]">Failed to Load Projects</h3>
+            <p className="text-xs text-[#5A655B]">{error}</p>
           </div>
           <Button onClick={fetchProjects} variant="outline" size="sm" icon={RefreshCw}>
             Retry Request
           </Button>
         </div>
       ) : projects.length === 0 ? (
-        <div className="bg-[#111512] border border-[#252C26] rounded-xl p-12 text-center max-w-md mx-auto space-y-3">
-          <Layers className="w-8 h-8 text-[#616D62] mx-auto opacity-50" />
-          <h3 className="text-sm font-bold text-[#F1F4EE]">No Projects Found</h3>
-          <p className="text-xs text-[#9BA49B]">
+        <div className="bg-white border border-[#E2E6DE] rounded-xl p-12 text-center max-w-md mx-auto space-y-3 shadow-sm">
+          <Layers className="w-8 h-8 text-[#7E8B7F] mx-auto opacity-50" />
+          <h3 className="text-sm font-bold text-[#121512]">No Projects Found</h3>
+          <p className="text-xs text-[#5A655B]">
             No matching projects found for category "{selectedCategory}" {searchQuery && `and query "${searchQuery}"`}.
           </p>
           {(selectedCategory !== 'All' || searchQuery) && (
@@ -117,7 +117,7 @@ export const ProjectsPage = () => {
                 setSelectedCategory('All');
                 setSearchQuery('');
               }}
-              className="text-xs font-mono text-[#B7F36B] hover:underline"
+              className="text-xs font-mono text-[#3F8210] hover:underline"
             >
               Reset filters
             </button>
@@ -125,7 +125,6 @@ export const ProjectsPage = () => {
         </div>
       ) : (
         <div className="space-y-8">
-          {/* If the first project is featured or lead and no search active, render lead card */}
           {!searchQuery && selectedCategory === 'All' && projects.length > 0 ? (
             <>
               <ProjectCard project={projects[0]} isLead={true} />
