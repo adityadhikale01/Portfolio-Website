@@ -3,7 +3,6 @@
 A production-ready, editorial cyber-minimalist personal developer portfolio designed for an intermediate-level developer. Built with a decoupled frontend and backend architecture, real database models, authenticated admin console, and independent deployment configurations.
 
 ![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20Node.js%20%7C%20Express%20%7C%20MongoDB%20%7C%20TailwindCSS-brightgreen)
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
 
 ---
 
